@@ -14,8 +14,7 @@ Or anything happens at all!</em></h4>
 
 
 
-<div id="section-What_is_KeyBind" class="clear-small"></div>
-<h2>What is KeyBind?</h2>
+<h2 id="section-What_is_KeyBind">What is KeyBind?</h2>
 
 KeyBind is an automation tool. It performs "Tasks", which are one or more commands it understands, covering most areas of your computing experience. Basically, if you can do it, KeyBind can probably do it <em>for you</em>. KeyBind comprises four main methods for activating these tasks:
 
