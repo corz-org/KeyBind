@@ -26037,7 +26037,7 @@ endfunc
 #AutoIt3Wrapper_Run_After=cmd /c if not exist "..\KeyBind" mkdir "..\KeyBind"
 #AutoIt3Wrapper_Run_After=copy "C:\Program Files\corz\KeyBind\KeyBind.exe" "..\KeyBind\KeyBind.exe"
 #AutoIt3Wrapper_Run_After=copy ".\LICENSE" "..\KeyBind\"
-#AutoIt3Wrapper_Run_After=copy "..\HowTo.txt" "..\KeyBind\"
+; #AutoIt3Wrapper_Run_After=copy "..\HowTo.txt" "..\KeyBind\"
 #AutoIt3Wrapper_Run_After=7z.exe a -mx7 -tzip "..\KeyBind.zip" "..\KeyBind\"
 #AutoIt3Wrapper_Run_After=checksum.exe cq-t-h "..\KeyBind.zip"
 

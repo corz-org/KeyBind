@@ -14,6 +14,7 @@ Or anything happens at all!</em></h4>
 
 
 
+<div id="section-What_is_KeyBind" class="clear-small"></div>
 <h2>What is KeyBind?</h2>
 
 KeyBind is an automation tool. It performs "Tasks", which are one or more commands it understands, covering most areas of your computing experience. Basically, if you can do it, KeyBind can probably do it <em>for you</em>. KeyBind comprises four main methods for activating these tasks:
@@ -42,6 +43,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 
 
+<div id="section-What_is_a_Task" class="clear-small"></div>
 <h2>What is a "Task"?</h2>
 
 <p>A Task can be a simple KeyBind command, a string of commands, or the path to a <code>.kc</code> script, which is itself no more than a simple list of commands.
@@ -58,6 +60,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br>
 
 
+<div id="section-Why_this_is_essential_software" class="clear-small"></div>
 <h2>Why this is essential software.</h2>
 
 <p>I don't use all of KeyBind's functions myself. Not even close. I think up stuff I want KeyBind to be doing for me, or more often, stuff that KeyBind <em>should</em> be doing, then code it, then keep on using the same basic functions I use every day, many, <em>many</em> times a day.
@@ -77,6 +80,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 
 
+<div id="section-What_I_use_KeyBind" class="clear-small"></div>
 <h4>What I use KeyBind for <em>all the time</em> ...</h4>
 
 <ul>
@@ -112,6 +116,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 <br>
 
+<div id="section-HotKeys" class="clear-small"></div>
 <h2>HotKeys.<br>
 
 <small>Got To Be Startin' Somethin'</small></h2>
@@ -149,6 +154,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 <br>
 
+<div id="section-Triggers" class="clear-small"></div>
 <h2>Triggers.<br>
 <small>Can you feel it?</small></h2>
 <ul>
@@ -168,6 +174,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 <br>
 
+<div id="section-Sentinels" class="clear-small"></div>
 <h2>Sentinels.<br>
 
 <small>You know it feels like, somebody's watching me..</small></h2>
@@ -195,6 +202,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 
 <br>
 
+<div id="section-Schedules" class="clear-small"></div>
 <h2>Schedules.<br>
 
 <small>Remember the Time..</small></h2>
@@ -219,6 +227,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br>
 
 
+<div id="section-Task_recorder" class="clear-small"></div>
 <h2>Fully-Featured Task recorder.</h2>
 
 <ul>
@@ -243,6 +252,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br>
 <br>
 
+<div id="section-Config_editor" class="clear-small"></div>
 <h2>Even <em>more</em> fully-featured configuration editor.</h2>
 <ul>
 
@@ -290,6 +300,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br>
 <br>
 
+<div id="section-KeyBind_Server" class="clear-small"></div>
 <h2>KeyBind Server.</h2>
 <ul>
 
@@ -329,6 +340,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br>
 
 
+<div id="section-Scripts" class="clear-small"></div>
 <h2>The joy of scripts..</h2>
 <ul>
 
@@ -362,6 +374,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br><br>
 
 
+<div id="section-On_top" class="clear-small"></div>
 <h2>What KeyBind does <em>on top</em> of what it does:</h2>
 
 
@@ -403,8 +416,10 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <br><br>
 <br><br>
 
+<div id="section-What_KeyBind_doesnt_do" class="clear-small"></div>
 <h2>What KeyBind <em>doesn't</em> do:</h2>
 
+<div id="section-Text_Expansion" class="clear-small"></div>
 <h4>Typed Abbreviations and Text Expansion</h4>
 
 <p>KeyBind does <em>not</em> watch for typed abbreviations or automatically replace them with longer text. It can insert text with <a href="https://corz.org/windows/software/KeyBind/KeyBind%20User%20Commands.php#Text"><code>Text()</code></a> when you activate a task, for example with a HotKey (<code>Ctrl+Alt+A</code>, a sample HotKey, inserts the current date), but typing <code>:tom</code> is not a KeyBind trigger.
@@ -422,6 +437,7 @@ KeyBind is an automation tool. It performs "Tasks", which are one or more comman
 <div class="clear-small"></div>
 
 <div class="clear-quarter"></div>
+<div id="section-Comments" class="clear-small"></div>
 
 <br><br>
 <br><br>
