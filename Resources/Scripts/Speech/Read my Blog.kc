@@ -1,0 +1,4 @@
+; This is a KeyBind Script file. 
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+speak(https://corz.org/blog/*<div class="blog-entry">*<div id="powered">|75|1)

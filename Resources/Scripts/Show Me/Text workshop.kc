@@ -1,0 +1,9 @@
+; Text workshop v1.0.0
+; ChangeCase returns its result in @ExitValue. FindReplace returns the
+; number of matches there and saves the new text in the named variable.
+; Both commands work on example strings here.
+
+ChangeCase(title|the crab nebula)
+VarAssign(kb_show_me_title|@ExitValue)
+FindReplace(Parts: KB-017 and KB-942|KB-(\d+)|Job #\1|kb_show_me_tickets)
+ListView(Title case: the crab nebula -> @kb_show_me_title\n\nBefore: Parts: KB-017 and KB-942\nAfter: @kb_show_me_tickets\nMatches replaced: @ExitValue|Show Me - Text workshop)

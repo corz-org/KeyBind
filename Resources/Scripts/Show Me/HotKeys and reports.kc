@@ -1,0 +1,5 @@
+; HotKeys and reports v1.0.0
+; Pick a view of your current setup or recent Tasks. The report commands
+; open the existing KeyBind reports in your browser.
+
+Menu(Current HotKeys|ShowHotKeys()|-|HotKey report|HotKeyControl(report)|Trigger report|TriggerControl(report)|Sentinel report|SentinelControl(report)|Schedule report|ScheduleControl(report)|-|App Usage Report|AppUsage()|-|Run History|ShowRunHistory())

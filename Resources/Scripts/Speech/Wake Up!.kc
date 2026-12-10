@@ -1,0 +1,23 @@
+; This is a KeyBind Script file.
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+Speak(Mmmmmmmmm!|10|-2|Hazel)
+Sleep(20s)
+Speak(Mmmmm Morning!|20|-2|Hazel)
+Sleep(20s)
+Speak(@User! Time to get UP!|30|-2|Hazel)
+Sleep(20s)
+Speak(Wake UP, Sleepy-head!|40|-2|Hazel)
+Sleep(20s)
+Speak(Come on now! Day's a wastin'!|50|-2|Hazel)
+Sleep(20s)
+Speak(Wakey Wakey! Rise and SHINE!|60|0|Hazel)
+Sleep(20s)
+Speak(Good Morning! And what a wonderful morning it is! Erm. <emph>Hello?</emph>|70|0|Hazel)
+Sleep(20s)
+Speak(Get a <emph>move</emph> on you lazy Bastard!|80|0|Hazel)
+Sleep(20s)
+Speak(I wonder <emph>how many</emph> opportunities you've already missed today? Hmmm?|90|1|Hazel)
+Sleep(20s)
+Speak(Hey! You wanna <emph>see my</emph> tits?|100|1|Hazel)
+Sleep(20s)

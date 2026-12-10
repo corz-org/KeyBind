@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- App Usage report template version 0.1.39 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyBind App Usage</title>
+<link rel="icon" type="image/x-icon" href="../KeyBind.ico">
+<link rel="stylesheet" href="../KeyBind.css">
+</head>
+<body>
+<main>
+<header><h1>App Usage</h1><div id="monitoring" class="monitoring"><div><strong id="monitoring-state"></strong><p id="monitoring-detail"></p></div><button type="button" id="refresh" title="Reload the App Usage report and its saved monthly data to include usage recorded since the page was opened.">Refresh</button></div></header>
+<section class="controls" aria-label="Report filters">
+<label>Filter<input id="search" title="Filter applications by name or executable path within the selected date range." type="search" placeholder="Name or executable path" autocomplete="off"></label>
+<label class="period">Period<span class="report-select"><select id="period" title="Choose the date range for usage totals and daily entries. Choose Custom dates to set From and To."><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last 365 days</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="all" selected>All time</option><option value="custom">Custom dates</option></select></span></label>
+<label>From<input id="from" title="First included date. Changing this date selects a custom date range." type="date"></label><label>To<input id="through" title="Last included date. Changing this date selects a custom date range." type="date"></label>
+<div class="view-switch" role="group" aria-label="Usage view"><button type="button" data-view="totals" title="Show total time for each application over the selected date range." aria-pressed="true">Totals</button><button type="button" data-view="daily" title="Show usage by day over the selected date range." aria-pressed="false">Daily</button></div>
+</section>
+<section class="summary" aria-label="Selected period totals"><p>Total foreground time<strong id="total">0m</strong></p><p><span id="count-label">Applications</span><strong id="count">0</strong></p><p>Selected dates<strong id="range"></strong></p></section>
+<section aria-label="Application usage">
+<div class="columns" aria-label="Sort applications"><button type="button" data-sort="name" title="Sort by application name in Totals or date in Daily. Click again to reverse the order." aria-pressed="false">Application</button><button type="button" data-sort="time" title="Sort by time spent. Click again to reverse the order." aria-pressed="true">Time spent<span class="usage-sort-direction" aria-hidden="true">&#160;&#9660;</span></button><button type="button" data-sort="share" title="Sort by percentage of selected usage. Click again to reverse the order." aria-pressed="false">Share</button></div>
+<ol id="apps" aria-label="Applications sorted by time spent"></ol><p id="empty" class="empty" hidden>No applications match your filter.</p>
+</section>
+</main>
+<script id="usage-data" type="application/json">__KEYBIND_APP_USAGE_DATA__</script>
+<script src="../KeyBind.js"></script>
+</body>
+</html>

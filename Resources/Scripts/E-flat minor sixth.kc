@@ -1,0 +1,12 @@
+; This is a KeyBind Script file.
+;
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+; E♭ minor sixth chord (E♭, G♭, B♭) in octave 3:
+Beep(155.56|4900)
+Sleep(600)
+Beep(185|3500)
+Sleep(600)
+Beep(233.08|3000)
+Sleep(1500)
+Silence()

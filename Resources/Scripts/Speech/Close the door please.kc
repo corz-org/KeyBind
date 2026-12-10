@@ -1,0 +1,4 @@
+; This is a KeyBind Script file. 
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+speak(<rate speed="9">Can you</rate> <rate speed="-7">PLEASE close</rate> the DOOR!|100|-5)

@@ -1,0 +1,6 @@
+; ShowMe.kc v2.0.0
+; Pick a demo here, or run any script in the Show Me folder on its own.
+; The demos act on their own windows and sample data. Reports are views of
+; your current setup. Nothing needs to be selected unless the demo says so.
+
+Menu(Window choreography|Run(Show Me\Window choreography.kc)|Text workshop|Run(Show Me\Text workshop.kc)|Choices and loops|Run(Show Me\Choices and loops.kc)|Speech and sound|Run(Show Me\Speech and sound.kc)|A six-second timer|Run(Show Me\A six-second timer.kc)|Clipboard viewer|Run(Show Me\Clipboard viewer.kc)|Explorer selection|Run(Show Me\Explorer selection.kc)|HotKeys and reports|Run(Show Me\HotKeys and reports.kc))

@@ -1,0 +1,14 @@
+; Window choreography v1.0.1
+; ListView returns the handle of the window it just opened. Pass that handle
+; to WinMove so changing focus during the demo cannot move another window.
+
+ListView(Only this KeyBind window will move.\n\nFirst stop: left side of the work area.\nNext stop: right side.\nLast stop: somewhere in the middle.\n\nTry the filter above this list. Type stop to find the stops.|Show Me - Window choreography)
+VarAssign(kb_show_me_window|@ExitValue)
+If(@kb_show_me_window)
+    Pause(600)
+    WinMove((@WorkAreaLeft+24)|(@WorkAreaTop+40)|(@WorkAreaRight-@WorkAreaLeft)/2-24|350|@kb_show_me_window)
+    Pause(750)
+    WinMove((@WorkAreaRight-(@WorkAreaRight-@WorkAreaLeft)/2)|(@WorkAreaTop+80)|(@WorkAreaRight-@WorkAreaLeft)/2-24|350|@kb_show_me_window)
+    Pause(750)
+    WinMove((@WorkAreaLeft+(@WorkAreaRight-@WorkAreaLeft)/5)|(@WorkAreaTop+(@WorkAreaBottom-@WorkAreaTop)/2-175)|(@WorkAreaRight-@WorkAreaLeft)*3/5|350|@kb_show_me_window)
+EndIf()

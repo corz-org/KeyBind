@@ -1,0 +1,2188 @@
+
+     #####    ###     ##  ### ########             ###     ##  ###    ###TM
+   #######  #######   ####### ########           #######   #######  #######
+  ###      ###   ###  ###         ###           ###   ###  ###     ###   ##
+  ###      ###   ###  ##       ###              ###   ###  ##      ###   ##
+   #######  #######   ##      ########    ###    #######   ##        ######
+     #####    ###     ##      ########    ###      ###     ##           ###
+                                                                     #####
+
+  KeyBind
+
+
+  https://corz.org/windows/software/KeyBind/
+
+  (c) corz.org
+
+  itstory.. aka 'version history'.. aka 'changes'..
+  [known bugs at the bottom]
+
+  Key..
+
+      * Fixes
+      ~ Changes
+      + New stuff
+	    D For Developers/Tinkerers
+
+
+    There are *LOADS* of additions that haven't been documented, but as they
+    were pre-release, I didn't bother too much. Also, many commands will have
+    been updated / altered since the entry was written here. So..
+
+    Please check out the current documentation for a full list of features.
+
+
+
+  1.23.117
+  
+  + Deleted HotKeys, triggers, schedules and Sentinels leave an entry in the
+    deletion history and are restorable on a per-type basis.
+
+  + Email Sentinels.
+
+  + Added Num2Words(); translates a number into English words, e.g. 9 -> "nine".
+
+  + Named ListView() viewers keep their own saved position and size (using the 
+    title as the ini settings, like InfoBox() does), so two list viewers opened 
+    together no longer stack on top of each other (unless you make it so!).
+
+  + Activating or removing extra speech voices needs KeyBind to be running as
+    admin; without it you now get an explanation instead of nothing happening.
+
+
+
+	1.22.*
+
+  + Finished KeyBind Server, now we have full reporting on HotKeys, Triggers,
+    Sentinels and Schedules, and you can make changes directly from the pages.
+
+    There's also a web options page, which is similar to config editor, in that
+    the blocks wrap freely and can be moved around at will. This was a massive
+    job, but works brilliantly and the server is so efficient you can happily
+    leave it running in an always-on state.
+
+    Other apps can also access your KeyBind server; send commands, etc., see
+    the API docs for more details.
+
+    App Usage reporting is now also handled by the server, though the pages
+    themselves are still fully functional when loaded locally in a browser.
+
+    If the server is disabled, you still get all your regular reports, but
+    without any of the interactive elements.
+
+  +	Added Volume() as an alias for SetVolume().
+
+
+  1.21.*
+
+  +	Added HIIT timers with configurable "motivational" speech and pips.
+
+    Note: The "Get Ready!" period is *not* included in the HIIT total time.
+
+  +	Added SystemBeep(). It's basic, but fast (KeyBind used to use this for all
+    beeps) so useful for our HIIT timer.
+
+  ~	HotKeys pressed during a running task are now queued for execution.
+
+  +	Expanded server controls, browser scaling and restrictions on files opened
+    in ListView().
+
+  ~	Expanded backup and log handling.
+
+
+  1.20.*
+
+  +	Expanded KeyBind Server, with browser-based Options and access controls.
+
+  +	Expanded browser editing, settings, import/export and speech controls.
+
+  +	Added file dropping into ListView().
+
+  +	Added selection of multiple clipboard slots.
+
+  +	Added continuous colour and window-dimension capture.
+
+
+  1.19.*
+
+  +	Added the HTTP report server and Report() chooser.
+
+  +	Added browser access to HotKeys, Triggers, Sentinels and Schedules reports.
+
+
+  1.18.*
+
+  +	Added application usage monitoring. keyBind is constantly watching which
+    apps and windows are at the front, so I thought, "why not time them?"
+
+    This is super-useful data, now I know exactly how long I spend in each app.
+    The command is AppUsage() and the HotKey is Ctrl+Win+Alt+A, the App Usage
+    report opens in your default browser.
+
+    When monitoring is enabled, KeyBind records time spent in each app, to the
+    millisecond, and stores these data as simple .js files in your KeyBind data
+    folder.
+
+  ~	Expanded configuration editing and control commands.
+
+  ~	Improved missed-schedule handling and live list notifications.
+
+
+  1.17.*
+
+  ~	Pause() and Sleep() allow other tasks and events to run while waiting.
+
+  +	Added compound duration expressions.
+
+  ~	Expanded Define() input and output options.
+
+
+  1.16.*
+
+  +	Added interactive ListView() windows and ForEach().
+
+    You can open a bare ListView() and drop stuff into it now, use it as a
+    file browser / viewer.
+
+  +	Added persistent task history, the viewer now has infinite scroll, loading
+    more and more history as it goes.
+
+  +	Added restoration of countdown timers after restarting KeyBind.
+
+  ~	Expanded countdown controls, notification sounds and access to selected
+    files in Explorer.
+
+
+  1.15.*
+
+  +	Added multipart HTTP uploads, file-backed POST values and JSON validation.
+
+  ~	Expanded clipboard-slot commands.
+
+
+  1.14.*
+
+  +	Added task history and its viewer.
+
+  +	Added HttpGET() and HttpPOST().
+
+  ~	Expanded clipboard-slot controls.
+
+
+  1.13.*
+
+  +	Added clipboard slots, countdown timers, folder synchronisation and email.
+
+  +	Added more text-processing commands, file lists and file/folder selection
+    dialogs.
+
+  +	Added Wi-Fi, display and audio-device triggers.
+
+
+  1.12.*
+
+  +	Added Chord() and musical-note parsing for generated tones.
+
+  +	Added GetWindow().
+
+  +	Added schedule event logging (for my debugging, but may be useful to you).
+
+
+  1.11.*
+
+  +	Added KeyBind() commands for changing ini / live settings.
+
+  +	Added Triggers() controls for enabling and disabling trigger categories.
+
+  ~	Improved custom schedule catch-up.
+
+  +	Added window snapping: WinSnap().
+
+
+  1.10.*
+
+  ~	Expanded Sentinel creation, linked file sentinel tasks, failure reporting
+    and repair controls.
+
+  +	Added script and Sentinel imports, and compressed backups.
+
+  ~	Expanded synthesised sound with waveform, envelope and stereo controls.
+
+
+  1.9.*
+
+  +	Added mouse wheel/button bindings and recording/playback.
+
+  +	Added the Current HotKeys window; which is very neat. You can see all the
+    HotKeys for your current app as well as global HotKeys below. It opens with
+    your caret in a filter input so you can start typing to filter the list.
+
+    Hit any modifier key combo to highlight HotKeys which use that combo.
+
+    You can edit HotKeys and even add new HotKeys right there in the dialog.
+
+  +	Added more system-event triggers, including USB, power, session, idle,
+    process, network and Bluetooth events.
+
+  +	Added configurable startup privileges.
+
+	+	Updated the debugging architecture. Expect more from the built-in
+		debugger in future versions and LOTS of output! Actually, there's
+		already a fair bit of this.
+
+  +	Added individual-file Sentinels and the optional HotKeys picker.
+
+
+	1.8.8
+
+	+	Triggered Windows are now remembered between launches.
+
+
+	+	Grace Ignore User Actions..
+
+		For the Window Trigger "Grace" period, as you know, KeyBind checks the
+		time since you were *last* in the window/app specified, but if you
+		prefer, you can also have KeyBind set the grace period to *always* end
+		at the specified time, regardless of whether or not you have activated
+		the window in the meantime. So in this example..
+
+			[Window Triggers]
+			<REGEXPTITLE:(?i)(.*Microsoft Edge.*|.*Google Chrome.*|.*Mozilla Firefox.*)>|5m=^t
+
+		I would get a new tab in Chrome every five minutes if Chrome was
+		activated, even if I was just in Chrome 20 seconds ago! Most people will
+		not want this. Default: grace_ignores_actions=off
+
+
+
+
+
+	1.8.7
+
+	+	Wait() now uses the same Catchers as all other window triggers / apps /
+		functions / settings, etc. At last! I think that's /everything/ using
+		the same settings now.
+
+
+	+	Added SetVolume(), which enables you to set the volume as a percentage
+		value. This only affects audio output by KeyBind, PlaySound(), etc.
+
+
+	+	Added "Move this Task" menu item to the HotKey's context menu, so you
+		can quickly move a task to another app without the usual copy-then-
+		delete or click task-switch apps-save new task malarkeys.
+
+
+	+	You can now set a separate Log Viewer, so that will be used to open your
+		log file, rather than your regular preferred text editor.
+
+		On Windows, I recommend LogExpert. It is both simple and powerful.
+
+
+	+	Added a few "System" commands..
+
+			KillProcess()		=	Kill a Process Supply the Name or PID
+
+			SystemShutdown()	=	Shiutdown and Power Off the system.
+
+			SystemReboot()		=	Reboot the system
+
+			SystemLogOff()		=	LogOff from user account.
+
+			SystemSleep()		=	Put the system into suspend state.
+
+			SystemHibernate()	=	Hibernate the system.
+
+
+	+	Added a couple of CD Tray controls..
+
+			CDTrayOpen()
+			CDTrayClose()
+
+		NOTE: The second command one will not work on laptops or other systems
+		where the CD tray must be closed manually.
+
+		By default, KeyBind will operate on the *first* CD Rom drive in your
+		system. If you need to, you can supply a drive letter, e.g., to open
+		a CD Rom drive ("K:").
+
+			CDTrayOpen(k)
+
+				or..
+
+			CDTrayOpen(k:)
+
+		The colon is optional. Unlike basic anatomy.
+
+
+
+	1.8.6
+
+
+	+	Added Beep(), which enables you to produce a simple beep through yout PC
+		speaker. You must specify at least one parameter; the frequency, in Hz..
+
+			Beep(1000)
+
+		Which will beep at 1000Hz for 1000ms (the default time). You can also
+		specify the duration..
+
+			Beep(500,3000)
+
+		Which will beep at 500Hz for 3 seconds.
+
+		Note: The Beep() is asynchronous; KeyBind won't wait for it to finish
+		before continuing on to the next command, if there is one.
+
+
+
+	+	Added PlaySound(), to play sound files, MP3, WAV, etc.
+
+		By default, KeyBind plays the sound asynchronously, but you can tell
+		KeyBind to wait for the sound to complete before proceeding by passing a
+		second parameter..
+
+			PlaySound(C:\Path\To\Sound.mp3|true)
+
+
+
+	1.8.5
+
+	~	Re-Wrote the internals so that Window Triggers can use all the same
+		Catcher properties as HotKey App groups; REGEXPTITLE, REGEXPCLASS,
+		dimensions, and so on. Previously this was limited to a case-insensitive
+		match to the window title.
+
+		This enables us to do interesting things. For example, this..
+
+			[Window Triggers]
+			<REGEXPTITLE:(?i)(.*Edge.*|.*Google Chrome.*|.*Mozilla Firefox.*)>|5m=^t
+
+		would have the same effect as the example below (1.8.4, but for /all/
+		/three/ browsers.
+
+		And the other way around, I have given HotKey app groups the ability to
+		have case-insensitive catching, just like Window Triggers. **
+
+		Both Window Triggers and HotKey app groups now share the exact same
+		catching capabilities (Window Triggers can also have the "force trigger"
+		flag, but this doesn't apply to HotKeys).
+
+		** If you are using Regexp, you can set whatever case options you need
+		inside your regular expression.
+
+
+	+	Added "Pretty" name mapping for Window Triggers (what a nightmare!).
+		This is just like the mapping done with app groups, except with lots of
+		extra messing about to ensure your force/exact match/timing flags stay
+		intact! It makes the list *much* easier for us to work with, though.
+
+
+	+	Added FileSize() Puts the size of the specified file into @ExitCode,
+		using whatever unit you specify (after a pipe, as usual)..
+
+			FileSize(C:\TEMP\1gb.test|MB)**Say(@ExitCode MB)
+
+		Will respond with "One Thousand and Twenty Four Megabytes".
+
+
+	+	Added FileTime(), which puts the last modification timestamp of a
+		specified file into @ExitCode.
+
+		You can specify which flag to check. By default it is last modified
+		time..
+
+			0 = Last modified (default)
+			1 = Created
+			2 = Last accessed
+
+		So to get the Created timestamp of a file, do something like..
+
+			FileTime(C:\TEMP\1gb.test|1)
+
+		The timestamp is returned in "YYYY/MM/DD HH:MM:SS" format.
+
+
+
+
+
+	1.8.4
+
+	+	Window Triggers can now have a "Grace" period after triggering a task.
+		This has been on my 2do list for ever, but I'd been putting it off,
+		realising how much rewriting was involved.
+
+		This enables use to have triggers which only fire after a certain
+		period of inactivity in an app. Our favourite delimiter, the "|" pipe is
+		used to separate this from your main Catcher.
+
+			Google Chrome		>>		Google Chrome|5m
+
+		Example:
+
+			[Window Triggers]
+			Google Chrome|5m=^t
+
+		If I switch to Chrome and it's been 5m since I was last in Chrome, I get
+		a new tab. Simple.
+
+		You can set any number from 1 to 999 with the time unit being:
+
+			s	= seconds
+			m	= minutes
+			h	= hours
+			d	= days
+
+		Setting any other character will cause your timing information to be
+		ignored. Or rather, it will be left in place to mess with your catcher.
+
+
+
+	1.8.3
+
+
+	+	Added the ability to Assign() literal @Macro tokens to user variables.
+		Simply espcape them with the usual backslash, e.g..
+
+			Assign(FooBar|The date is \@Date)
+
+				@FooBar = The date is @Date
+
+		Any time the @FooBar user variable is accessed, the @Date macro is
+		dynamically transformed to the current date. Comapre this to:
+
+			Assign(FooBar|The date is @Date)
+
+				@FooBar = The date is 1984-09-26
+
+		If we saved this variable for later use, it would be stuck in 1984,
+		like some people I could mention.
+
+		As @Macro tokens are only processed at trigger time, these literal
+		\@Macros can be also saved nicely to the ini file for use at any future
+		time.
+
+		This is only really useful for Assign() functions, which is anyway the
+		only place it will work.
+
+
+
+	~	I have completely rewritten the internal UpdateIni() function (at last!)
+		so that it's modus operandi is totally reversed. Rather than drop a
+		temporary in, copy over our settings, and then switch the inis around,
+		it will now copy settings from a temporary default ini to our existing
+		ini. All the old goodies still apply - none of our settings get
+		overwritten, for example.
+
+		The advantage for us is that any comments and linebreaks we may have
+		added to the ini file (or removed!) will be honoured. For most folks
+		this change will be inconsequential, because they never venture into
+		their ini files. For others it should be a major boon.
+
+
+	+	If we pass a file path to If() it will return true if the file exists
+		and false if it does not. IfNot() also now accepts file paths with the
+		exact opposite results; the remaining commands execute or don't.
+
+
+	+	KeyBind now welcomes new users (first install) with a choice to install
+		sample HotKeys (or not). The latter is for losers.
+
+
+
+	1.8.2
+
+
+	+	I have now worked through all the limitations of the built-in Config
+		Editor; namely, we can drag-and-drop from lesser accounts (i.e. can
+		drag-and-drop into it when KeyBind is running as Admin) and KeyBind's
+		Schedules and Window Trigggers will no longer be suspended while the
+		config editor is open.
+
+		Aside from having a reduced system tray menu (most of which is either
+		not applicable when the editor is open or is mirrored inside the editor
+		anyway) there is now no functional difference between running the stand-
+		alone editor and the built-in editor. The stand-alone editor may soon be
+		deprecated. The source files will however, remain separate.
+
+
+	+	KeyBind now stores its commands, along with example strings which cutely
+		pop into our Task Input when we select the corresponding command,
+		inside a special ini file in our data directory: KeyBind Strings.ini
+
+		In KeyBind Strings.ini are not only all the KeyBind commands (with a
+		section for the special Sentinel commands, but the new and groovy
+		"Title Mappings". We don't need to know what it's called, only
+		that instead of "<CLASS:CabinetWClass>" in our HotKey apps list, we
+		have "Explorer", which is way easier to read, not to mention
+		descriptive.
+
+		The sample apps are already mapped in there, and when we create new
+		HotKey groups, we are asked for a "pretty" aka. "friendly" name to pop
+		into our dropdown.
+
+
+	1.8.1
+
+	+	Added some load/save functions for User Variable, so we can store them
+		permanently in the ini file.
+
+			VarSave(@MyVar)		Save a user variable to the ini file.
+			VarsSaveAll()		Save all user variables to the ini file.
+			VarLoad(@MyVar)		Load a user variable from the ini file.
+			VarsLoadAll()		Load all user variables from the ini file.
+			VarsDeleteAll()		Delete all user variables from the ini file.
+
+		The "@" is optional in these commands (where applicable). It is removed
+		before processing but may make our commands easier to read if left in.
+
+		Note: this facility is designed for storing "snippets", not /volumes/ of
+		information. Bahaviour when storing variables longer than 32KB may be
+		unpredictable!
+
+
+		Added ShutDown task. We can have KeyBind perform some task just before
+		it quits (probably at logout, right?). It's a handy place to put..
+
+			VarsSaveAll()
+
+		As well as many other things. Of course, a corresponding VarsLoadAll()
+		in our StartUp command would make all our user variables permanent
+		(until mindfully deleted). Handy!
+
+
+
+
+	1.8.0
+
+	+	I should note here (somewhere!) that there are multiple methods for
+		matching window titles. I have mentioned CLASS definitions, but there
+		are others.
+
+		The default method is to do a case-sensitive "Title" substring match, so
+		"Foo" matches "FoodBaby" and "BarFool" but not "football" or "you
+		fool!":
+
+			TITLE			- The Window's Title. A Case-Sensitive "substring"
+							  (aka. "partial") match.
+
+		We can also match by:
+
+			CLASS 			- The internal window classname.
+
+			REGEXPTITLE 	- Window title using a regular expression.
+
+			REGEXPCLASS 	- Window classname using a regular expression.
+
+			X:n;Y:n;W:n;H:n - The position and size of a window.
+
+			INSTANCE 		- The 1-based instance when all other given
+							  properties match.
+
+		See inside HowTo.txt for a full explanation.
+
+
+
+	+	We can now Execute selected text as AutoIt code..
+
+			ExecuteSelected()
+
+		If there was any value returned from the command, it will pop up in a
+		small GUI when the command completes.
+
+
+	+	Added more error checking on user inputs in the config editor.
+
+
+	+	We can now set the random seed used in the random number generator
+		(used for generating pseudo-random names). The default is:
+
+			@Min*@Sec*@MSec
+
+		Which works pretty well. My test folder has almost 20,000 files at the
+		time of writing and KeyBind is still able to generate random names
+		quicker than I can drop files.
+
+
+	+	Added RunSelected() which enables us to run the currently selected text
+		as KeyBind commands. So if we are in our text editor and typed..
+
+			Say("HELP!")
+
+		Then selected it and hit our HotKey, the PC would say "HELP!". There
+		may be other uses.
+
+		Of course, you wouldn't need to do that is you had a global HotKey setup
+		for SpeakSelected(); a darned handy thing!
+
+
+
+
+	1.7.9	[+KeyBindConfig -> v1.7]
+
+	+	There have been a huge amount of changes, additions to KeyBindConfig.
+		Most are self-explanatory (or they had better be!) so I won't go into
+		too much detail. Everything is intelligent. Or it tries to be, and
+		Without getting in the way of our own process.
+
+	+	The <Shift> and in a couple of cases <Shift>+<Ctrl> modifier is used to
+		give controls multiple functions. If you hold down the <Shift> key you
+		Will see the controls change to show their new functions, either text
+		descriptions or icons.
+
+	+	Most controls have context menus, too, so we can get to more advanced
+		features.
+
+	+	Most operations have an UNDO. For tasks, this has limitless levels.
+		There is an option in the tasks list context menus for this or, if the
+		Task Input is not in focus*, we can do Ctrl+Z for the same effect.
+
+			*Because it has its own Ctrl+Z action we don't want to mess with.
+
+		UNDO: Note, if we delete a task in App1, switch to App2 and Undo, App2
+		gets the deleted task imported into its list. This is by design. I may
+		do more elaborate and user-friendly task transfer options, later.
+
+
+	+	Everything is remembered! If we kill KeyBindConfig, next time we
+		launch, most of our controls (the ones where it makes sense) will still
+		contain the same data we were working on.
+
+		If you hadn't noticed, the Task Input remains throughout all tabs and
+		its content survives their switching, so it's easy to move tasks from
+		one trigger type to another: click task > switch tabs > add/replace.
+
+		New triggers are automatically selected and the focus returned to the
+		Task Input for immediate editing. <Enter> always saves the current
+		Trigger (HotKey or Window Trigger).
+
+		The whole thing is quite intuitive and keyboard-friendly. We can create
+		a series of new HotKeys, for example, like so..
+
+			Alt+N
+			<Enter Keys><Enter>
+			<Enter Task><Enter>
+			Alt+N
+			etc..
+
+		And still not touch the mouse once!
+
+		Likewise, if we have a task in the Task Input, something we have been
+		Working on; tweaking; and now we want to save it, we do..
+
+			Alt+N					(brings up the new HotKey dialog)
+			<Enter Keys><Enter>		(closes dialog & saves new HotKey)
+			<Enter>				(saves current Task Input to selected HotKey)
+
+		Done!
+
+		On the subject, every control is tabbable, as are the tabs themselves
+		(Ctrl+Tab moves right, Ctrl+Shift+Tab moves left). And both tabbing
+		controls wrap-around, cuz, why not!
+
+
+	+	Added global ABORT HotKey. This aborts operations and forces an
+		immediate Reload(). We can set this hotkey in the ini. In the future it
+		Will also clear queues and triggered windows and everything. Or rather,
+		it does all that now but in the future, a regular reload() won't.
+
+
+	+	Added Time() command (Like Date() enters the current time at the caret
+		position). There is also a @Time macro we can use to insert the time
+		Wherever.
+
+			Speak(The time is @Time|100|-2|Hazel)
+
+
+	+	Created lots of AI/logic for the controls. Too much work you won't even
+		notice!
+
+
+	+	Created a new ini file with "mappings". All the commands are now in here
+		along with "example" strings. When the user selects a command from the
+		drop-down, they get the full version, with example. The editable parts
+		Will be selected in the Task Input so the user can begin typing
+		directly.
+
+		As it says inside the file itself, right at the top..
+
+		This File is encoded in UCS-2 LE BOM, to ensure compatability with
+		Windows Window Titles**. Alter this file's encoding at your own risk!
+
+			** It's what Windows uses internally.
+
+	+	Window Triggers are now color coded. we can see the colors in the ini.
+		By default, regular triggers are the usual white, "forced" triggers are
+		green (always GO!), Exact match triggers are blue and Forced+Exact Match
+		triggers are purple.
+
+		We can toggle the Exact Match and Forced states from the task's context
+		menu. If we already have a trigger for "|Downloads" and another for
+		"*|Downloads" and toggle the state of "|Downloads" to also be forced,
+		KeyBind is smart enough to know that would overwrite the existing
+		Forced+Exact trigger and will warn us about this, as well as lots of
+		other potential data-destroying manouevers we might try.
+
+		Importing Triggers and HotKeys will also warn us about potential
+		overwriting, with a full report of any conflicts in our preferred text
+		editor and the option to overwrite or not (that dialog, like the others
+		in KeyBind, having the option to "always perform this action", so we
+		never have to be bugged about it again, if we prefer).
+
+
+	+	The <Shift> Modifier is now used to modify the action of a few of the
+		keys in the GUI. Namely..
+
+		HotKeys:
+
+			Add New App		>>		Delete App (also available from dropdown
+									context menu)
+
+		Sentinel:
+
+			Insert Taks		>>		Export Task to Task Input	(both controls)
+
+								Ctrl+Shift >>	Switch inputs.	(both controls)
+
+			Save			>>		Revert
+
+		Scheduled Tasks:
+
+			Delete Preset	>>		Undo Delete Preset.
+
+
+		The text/icons will change to let the user know about the modified
+		actions.
+
+
+	+	We can now hover-to-show the main KeybindConfig window. If the GUI is
+		behind other windows or minimized, simply hover the mouse pointer over
+		the tray menu icon and KeyBindConfig will leap to the front. We can
+		enable/disable this as well as set the sensitivity of the hover-to-show
+		behaviour; from 1 to 10, 10 being instantly; in the ini.
+
+
+	+	If our task is a script file (*.kc) the task's context menu will
+		contain an "Edit Script File" item we can use to open the script in
+		our preferred text editor.
+
+
+	+	We can now set debug_level in the ini. Proper debug levels, at alast!
+		Level 1 gets us minimal output, level 2 is a fair amount, level 3 is
+		gobs. We can also technically set debug_level=0, which will usually
+		produce no output, save for the header. This can be useful when we
+		need to debug one particular section, we can add debug
+		lines with the level set to 0 and we will see output for ONLY the
+		section we are working on, which can save copious scrolling.
+
+		Debug levels above 3 will probably be of no interest to "ordinary"
+		users. Levels above 5 will produce *lots* of output.
+
+
+
+	+	We can drag all sorts of things into KeyBindConfig..
+
+		If we have nothing in the task input and drag in a file, its path is
+		placed in the input and the entire path selected.
+
+		If we have commands already in the input and we drag in an item, the
+		item is placed at the caret position and the new item is selected.
+
+		If we have commands already in the input and have made a selection when
+		We drag in an item, the item will *replace* the selection and the new
+		item will be selected, instead.
+
+		If yoy are creating commands with lots of files in them, you will find
+		this behaviour to be a fairly intelligent time-saver.
+
+		Dragging *.ini files into KeyBindConfig triggers import protocols and
+		the file will /not/ be placed into the Task Input, but instead treated
+		as a KeyBindConfig settings file and its contents interrogated for
+		importable HotKeys, Window Triggers or Schedules, depending on our
+		current tab.
+
+		We can drag multiple ini files to have *all* their contents processed
+		by the importer. KeyBindConfig will sort out what is what.
+
+
+	+	We can now use Say() as an alias of Speak().
+
+
+	+	We can now copy HotKeys from one app to another. This is a great time-
+		saver for when we have a HotKey that, while not globally applicable,
+		Would be useful in multiple apps, like this one..
+
+			^!{NUMPAD5}=WinMove(32|12|@DesktopWidth-48|@DesktopHeight-20)
+
+		Which overrides my regular "document" window size/position and creates
+		a nice big window, ideal for web browsing, FTP, Torrents and such. Once
+		We get our Task *just right* we can simply right-click the HotKey and
+		copy it to any other app section (including, of course, the global
+		section). If a HotKey with the same activator exists, we will be
+		Warned about it, with an option to cancel/overwrite.
+
+
+	+	The About box has a couple of Easter Eggs worth knowing about. First, if
+		We click the KeyBind icon, we get a readout of the total time since
+		launch, in human-readable format.
+
+		Secondly, the platform (x86/x64) label is also clickable. Click it and
+		We get a groovy System Information panel with all sorts of useful
+		details about the current system. Click the "ENV" label at the top-right
+		for a dialog showing all our system environment (ENV) variables. Handy
+		stuff.
+
+		On the subject of System Environmental Variables, we can use /any/ of
+		those in /any/ of our commands and settings. The usual %var% format..
+
+			EmptyRecycleBin(%SystemDrive%)
+
+
+	+	Added LockWorkStation() which unsurprisingly, locks our Workstation.
+		This is the equivalent hitting Win+L.
+
+		We can also use the alias: LockPC().
+
+
+	+	Added If() and IfNot() which are used as conditional checks, e.g..
+
+			If(@ClipBoard|George)**Speak(it's George!)
+
+		If the ClipBoard contains the string "George", our PC will speak the
+		phrase, "It's George!". Highly productive! These are primarily designed
+		to be used along with the other user-variable functions; Input(),
+		Assign() and such.
+
+		We can also enter a single element which will or wil not evaluate to#
+		true..
+
+			If(@ClipBoard)**Speak(There's something in the clipboard!|100|1|George)
+
+		If the ClipBoard is empty, George will remain silent.
+
+
+
+	+	Added MessageBox() so we can post notifications..
+
+			MessageBox(Operation Completed Successfully!|Success!|30)
+
+		The second optional parameter is the title, the third optional parameter
+		is the timeout. Like Text(), we can put \n linebreaks in these.
+
+
+	+	Added Execute() which enables us to run AutoIt code. Provide the path to
+		the script..
+
+			Execute(C:\Users\Me\Documents\MyScript.au3)
+
+		Note: our script can't have #include<> statements for other scripts
+		that don't exist in our system. Ideally, we want "stripped" scripts,
+		such as output by Au3Stripper, where all the variables and functions
+		required are in the same file. For smaller code snippets, where there
+		are no #include statements, this isn't an issue.
+
+
+	+	Added more file system commands..
+
+		Thse are for manipulating files and folders (aka. "Directories"). As
+		With all path-related preferences, we can use path @Tokens in the
+		settings (as well as all regular @Tokens and user @variables and Windows
+		system environment %variables% - talk about Dynamic!).
+
+
+	+	FileCreate()..
+
+			FileCreate(C:\some.file)
+
+		Creates a file. Parent directories, if required, are also created.
+		If the target alread exists, it will be wiped.
+
+
+	+	FolderCreate()..
+
+			FolderCreate(C:\Path\To\new\folder)
+
+		Same, but for directories.
+
+
+	+	FileReadData()..
+
+			FileReadData(C:\Path\To\File.txt|variable-name)
+
+		Reads the contents of a file into a user variable.
+
+
+	+	FileWriteData()..
+
+			FileWriteData(C:\Path\To\File.txt|some-data)
+
+		If the target file does not exist, it will be created, along with any
+		directories required. If the target file exists, it will be overwritten.
+
+		If <some-data> is a file path, that path will be literally written to
+		the target file. If you want to write a file's /contents/, use
+		FileReadData() to grab the data into a @UserVariable, first.
+
+
+	+	 FileAppendData()..
+
+			FileAppendData(C:\Path\To\File.txt|<some-data>)
+
+		Same as above but the data is saved to the end of the target file, after
+		the existing data.
+
+
+	+	CopyFile()..
+
+			CopyFile(C:\Path\To\File-source.txt|C:\Path\To\File-target.txt|<overwrite flag>)
+
+		Copies a file to a new location. *? Wildcards are alowed in the paths.
+		The optional third parameter, if set (to anything except 0) instructs
+		KeyBind to overwrite the target if it already exists.
+
+
+	+	MoveFile()..
+
+			MoveFile(C:\Path\To\File-source.txt|C:\Path\To\File-target.txt|<overwrite flag>)
+
+		Move a file to a new location. Works just like copy except the file(s)
+		is moved. * Wildcards are allowed in the paths.
+
+
+	+	CopyFolder()..
+
+			CopyFolder(C:\Path\To\Source|C:\Path\To\Target|<overwrite flag>)
+
+		Copy a directory (and all subdirectories) to a new location. The 3rd
+		parameter works the same as with CopyFile().
+
+
+	+	MoveFolder()..
+
+			MoveFolder(C:\Path\To\Source|C:\Path\To\Target|<overwrite flag>)
+
+		Move a directory (and all its subdirectories) to a new location.
+
+
+	+	Rename()..
+
+			Rename(C:\Path\To\Source.file|C:\Path\To\Target.file|<overwrite flag>)
+
+			Rename(C:\Path\To\Source|C:\Path\To\Target|<overwrite flag>)
+
+		Rename files or folders.
+
+		Essentially the same as MoveFolder()/MoveFile(), except that we don't
+		need to supply the full path for the second parameter, only the name.
+		These are all fine..
+
+			Rename(C:\Path\To\OldFolderName|C:\Path\To\NewFolderName)
+
+			Rename(C:\Path\To\OldFolderName|NewFolderName)
+
+			Rename(C:\Path\To\Old.txt|C:\Path\To\New.txt)
+
+			Rename(C:\Path\To\Old.txt|New.txt)
+
+
+		The optional 3rd parameter instructs KeyBind to overwrite any files
+		conflicting with the target path. So if a file with our new name
+		already exists, it is gone
+
+
+		Note: There are effectively *two* rename commands. One regular command,
+		detailed above, and the special, simplified Sentinel version..
+
+			Rename(@Sequence)
+			Rename(@Random)
+
+		With the simple format, no file paths need to be supplied because
+		KeyBind knows exactly where the file is, having just discovered it in
+		our Sentinel Folder!
+
+		We can use the "full" format in our Sentinel commands, too, if
+		We prefer; simply provide the path to the file using the @DroppedItem
+		macro..
+
+			Rename(@DroppedItem|@Random)
+
+		Hold ON! I hear you say. Isn't that one of those special Sentinel
+		macros? Yes! we can use the @Random and @Sequence macros in our
+		regular rename commands, too!
+
+		If you want to supply parameters (name length) for these commands, you
+		Will need to specify FOUR parameters for the Rename() command.
+
+		For example, if we want to specify a random name with 6 characters, we
+		*must* also supply the third (overwrite) parameter. we can set the
+		overwrite parameter to 0 to disable overwriting, if required..
+
+			Rename(<Source Path>|@Random|<overwrite>|6)
+
+
+	+	We can also enter @macros into Inputs and Assign() them to our own
+		@User variables (macros containing macros, that's right). For example,
+		if we have an input which asks for a file name..
+
+			Input(What to call the file?|Please supply a new name for @DroppedItemName..|NewFileName)
+
+		(Note the use of @DroppedItemName macro to put the name of the newly
+		landed file into the dialog - A Very Good Idea)
+
+		And we enter "@Random" (no quotes). The User variable @NewFileName now
+		contains the value "@Random". So in the next command we can do..
+
+			Rename(@DroppedItem|@NewFileName|true|6)
+
+		And we will get our file randomly renamed. For the next file that
+		lands, we might enter "@Sequence" into the input, and have that file
+		renamed into our sequence. Or we might enter an actual file name!
+
+		Whatever we enter will still be there the next time the dialog appears,
+		in case we want to repeat some action (and selected in case we just
+		Want to start typing something new).
+
+		Note also how I pre-set the overwrite flag and character length/padding
+		so that regardless of the Input() response, I could ensure that these
+		things would kick in if applicable. When they aren't, KeyBind ignores
+		them.
+
+		By the way, if this the sort of thing you might *actually* do, you would
+		be smart to Assign(@r|@Random)**Assign(@s|@Sequence) first, so they are
+		quicker to type!
+
+
+
+
+	+	Delete()..
+
+			Delete(File/Directory|<recurse>)
+
+		Delete a file or folder. If we supply the path to a folder, we can
+		optionally specify the second parameter which instructs KeyBind to
+		delete all the files and folders inside the chosen folder. when we omit
+		the 2nd parameter, KeyBind will only delete a folder if it is *empty*.
+
+		If we are deleting files, we can use *? wildcards (in the file name
+		part) to delete multiple files with a single command..
+
+			Delete(C:\Docs\*.gif)
+			Delete(C:\Reports\2015-??cabbages.doc)
+
+
+
+	+	Recycle()..
+
+			Recycle(File/Directory)
+
+		Send files or folders to the Recycle Bin. *? wildcards accepted.
+
+
+
+	+	EmptyRecycleBin()..
+
+			EmptyRecycleBin(<optional drive letter>)
+
+		Empty the Recycle Bin on one or all drives. If we leave the parameter
+		blank..
+
+			EmptyRecycleBin()
+
+		KeyBind will empty *all* the Recycle Bins on our system (one in each
+		volume). Or else specify a drive letter to empty just the one..
+
+			EmptyRecycleBin(C)
+
+
+
+	+	Added ability to set the current mouse position as the starting position
+		for a ClickDrag operation. Simply set "x" and "y" for x1 and y1..
+
+			ClickDrag(x|y|3|@Center)
+
+
+
+	+	Added lots of error-checking to prevent users inadvertently overwriting
+		or deleting tasks, presets, hotkeys, apps and such. Damn users!
+
+
+
+	+	Added Screen(on/off) which we can use to turn our display on or off.
+		This is useful for all sorts of things, not least of which for creating
+		a HotKey to turn off the display and lock the workstation all-in-one..
+
+			^!l=Screen(off)**LockPC()
+
+		TADA! No more waiting for the screen to switch off before we can get to
+		sleep!
+
+
+	+	It should be noted that while the various "Configured Apps" groups
+		obviously contain HotKeys which will fire when the specified app is
+		active, there's nothing to stop you using the facility a handy place to
+		group and store similar "tasks" which we can action by simply selecting
+		and clicking <Test> (Alt+T). WAAAAAY Handy..
+
+		For example, we could have an "app" called "Abuse" (with a match string
+		something like "***no match here baby***" so that it doesn't ever match
+		an actual window - which would be most innapropriate if the Vicar was
+		visiting at the time) which contained a series of fictional HotKeys (it
+		doesn't matter which keys we use as they won't ever actually be hit),
+		perhaps using some kind of sensible ordering, with a heap of commands
+		like..
+
+			^!+1=Speak(Feck fock fickity fauck!|100|0|George)
+			^!+2=Speak(Close, the, bloody, door. You! NINCOMPOOP!|100|
+			^!+3=Speak(Well! we can just KISS MY GRIDS!|100|-2|Hazel)
+
+			and so on...
+
+		Because there is no such program as "***no match here baby***", the
+		HotKeys never fire, but the tasks are nicely in a list for us to play
+		With, erm, "activate".
+
+
+	**	In my usual documentation style, I give you completely silly or trivial
+		examples and leave our imagination to ponder the myriad other, far more
+		powerful uses.. Have fun!
+
+
+
+
+
+	1.7.3	[+KeyBindConfig v1.4]
+
+	+	Added CutAppend command (like CopyAppend, but cuts the current data out
+		of the document)
+
+	+	We can now use *all* the main mouse button designations..
+
+		"left" ("l"), "primary" ("p"), "main", "right" ("r"), "secondary" ("s"),
+		"middle" ("m") and "menu". When the mouse buttons are "swapped", some of
+		these designations perform the opposite function - see inside the ini
+		file for more details.
+
+
+	+	Added MouseDown() and MouseUp(). They do what they say on the can.
+
+
+	+	Added ClickDrag(). If you were thinking about using the two new commands
+		above for doing a drag-and-drop, use this instead. Supply at least four
+		parameters, being starting X & Y and finishing X & Y..
+
+			ClickDrag(@Center|@Center|3|@Center)
+
+	+	We can also optionally supply which button to click, and the speed,
+		from 0 - 100 (0 being instant)..
+
+			ClickDrag(@Center|@Center|3|@Center|l|3)
+
+		Three is about as fast as you want to go for a drag-and-drop, especially
+		from a web browser. If our system is very fast, you might get off with
+		2 or 1.
+
+
+	+	Many changes to KeyBindConfig. All the main tabs are done now (except
+		options). A lot of thought has gone into the logic of the controls and
+		inputs so complaints about either will be ignored! lol Just kidding. But
+		I'm serious about the logic. When coding GUI stuff, I never cease to be
+		amazed by the amount of stuff users take for granted, stuff that
+		actually needs to be coded in. Anyway, it's looking and working real
+		good!
+
+		Note: The task inputs have a limit of 1024 characters. If you hack our
+		ini file directly, there is no limit (though MBs of commands will take
+		a second to parse).
+
+	+	If we are creating commands over 120 characters (or whatever our text
+		editor's width is) then you should stop right there and go make a script
+		file instead. For the task input, simply enter the path to the script
+		file..
+
+			^!.=@ScriptsDir\Examples\Drag+Drop-eBay-Image.kc
+
+		Smarter for lots of reasons, not least of which being that this..
+
+			MouseMove(290|320|a|0)
+			Click()
+			Sleep(750)
+			ClickDrag(@Center|@Center|1|369|l|3)
+			Sleep(750)
+			MouseMove(@DesktopWidth-20|@DesktopHeight/2|a|1)
+			Click()
+
+		is /way/ easier to read and edit than this..
+
+			MouseMove(290|320|a|0)**Click()**Sleep(666)**ClickDrag(@Center|@Center|1|369|l|2)**Sleep(666)**MouseMove(@DesktopWidth-20|@DesktopHeight/2|a|1)**Click()
+
+		So it's scripts all the way, baby! And remember, scripts can even call
+		other scripts. Oh the madness!
+
+
+	+	We can use the special @Tokens, @DroppedItem and @DroppedItemName to
+		refer to the file landing in the Sentinel Folder, which we can use in
+		commands. The tokens represent the full path and the base name,
+		respectively.
+
+
+
+
+	1.7	[+KeyBindConfig v1.3]
+
+		Added a new tab to the "Schedule Editor", so now it's the "Config
+		Editor"! At last, we can configure HotKeys from within a GUI. More tabs
+		are on the way, for Window Triggers, Sentinel and general options.
+
+		Note: If we delete a task, we can use Ctrl+Z to UNDO that action,
+		restoring the task back into our app's (or global) task list. However,
+		if we switch to another app before we UNDO, we can restore the task
+		to the new app. In essence, we can use the delete+undo facility to move
+		a task from one app to another.
+
+		In the HotKey Editor, after we create a new HotKey, it is selected and
+		We are focused in the task input for immediate input. Type in our task
+		and hit {Enter} to save the task.
+
+		The tasks themselves have a context menu. Right click for "Delete" and
+		"Replace" options, the latter replacing the HotKey's task with whatever
+		is currently in our task input.
+
+		The Task Input remains fixed through all the tabs. we can load a task
+		from a HotKey, Schedule, etc., and then switch to another tab and that
+		same task is still in the input, ready to be saved/applied to whatever
+		We are currently looking at.
+
+		We can see that I was thinking about being able to easily move tasks
+		between different types of trigger, and between different triggers
+		Within each type. I like flexibility.
+
+
+
+	1.6	[+KeyBindConfig v1.2]
+
+		Added User Variables.
+
+		For those with zero experience of coding, a "variable" is a word,
+		sometimes just a letter that is assigned a value. e.g..
+
+			$foo = "bar"
+
+		If I want to get to the value ("bar") in the future, I can access it by
+		referring to $foo. The value may change, but the variable name remains
+		the same - we can always get to the value. It's much like basic math:
+
+			x=2
+			y=3
+			x+y=5
+
+		So, we can create variables inside our tasks. we can give these
+		variables any name we wish, so long as it contains only alphanumeric
+		characters (letters and numbers) and is no longer than 16 charcaters.
+
+		We can create input boxes to prompt the user for information, assign
+		the response to a variable, and then use that variable in future
+		commands.
+
+		For example, we could create a "Speech Input" box which prompts the
+		user (you, that probably is) for a phrase to speak (with the default
+		voice and its settings) like so (HotKey: Ctrl+Alt+Shift+b)..
+
+			^!+b=Input(Say Something!|Please enter some text to be spoken|speak1)**Speak(@speak1|100|Hazel)
+
+		The Input() command has three parameters separated by our good old
+		friend, the pipe ("|"). Not 2 parameters, not 4. If you want it to work,
+		supply exactly three parameters, which are..
+
+			Input(<Title of input box>|<Text for the prompt>|<Variable name>)
+
+		The first two are obvious. The third works like this (if the example
+		command didn't explain all):
+
+		We supply a name for our variable, following the rules stated above.
+
+		Whatever is entered into the input box BECOMES that variable. To access
+		that variable, simply place an "@" symbol before it to convert it into a
+		@token. KeyBind's DeTokenizer will convert it back to our original
+		user variable, so our PC will speak whatever we typed into the box.
+
+		Note: If we call up a second or subsequent Input(), the input will
+		contain the previously entered text, so it's easy to make quick edits
+		While we test stuff, or whatever. The text is also selected, so we can
+		simply hit delete to start something new.
+
+		Obviously there are more productive uses for this feature, but you get
+		the gist. we can create any number of variables. Knock ourself out!
+
+		We can assign variables directly..
+
+			Assign(foo|bar)
+
+		That would assign the variable called "foo" a value of "bar". To access
+		the variable in our commands, use "@foo"..
+
+			^!+b=Assign(foo|<emph>OH, MY, GOD!!!</emph>)**Speak(@foo|100|-3|Hazel)
+
+		On its own, not useful. But it doesn't end there. For starters we can
+		use @tokens in our declarations..
+
+			Assign(foo|The date is @date)
+
+		Or
+
+			^!+b=Assign(foo|<emph>OH, MY, GOD!!!</emph> It's @date!)**Speak(@foo|100|-3|Hazel)
+
+		Note: If we feed @date to the Speech Engine, in our example this would
+		expand to (for example)..
+
+			"<emph>OH, MY, GOD!!!</emph> It's 2018-05-05!"
+
+		.. the Speech Engine will speak (for the date part)..
+
+			"The Fifth of May, Two Thousand and Eighteen"
+
+		In other words, it /recognises/, understands (properly formatted) dates.
+		Nifty!
+
+			16/03/2018	=	"The Sixteenth of April, Two Thousand and Eighteen"
+			2018-03-16	=	"The Sixteenth of April, Two Thousand and Eighteen"
+
+		And times!
+
+			09:43:26	=	"Nine Forty Three and twenty-Six Seconds"
+
+
+		We can also use the new @ClipBoard token to assign our variable..
+
+			Assign(foo|@ClipBoard)
+
+		Lots of possibilities!
+
+		Importantly, our variables exist *after* the task has finished. We
+		can create a variable in one command (or script or trigger, etc.) and
+		use it (and re-use it) in another command/trigger/script/etc.
+
+		Now you see the power of these things! There is also no time limit on
+		our variables. They will exist until KeyBind exists.
+
+		When we launch KeyBind, no user variables exist. We must create them.
+		If you need variables to exist /immediately/ on KeyBind's startup, feed
+		the commands into our startup_task.
+
+
+		We can now instruct KeyBind to always use the external Config Editor,
+		rather than the built-in version. This is preferable because; as it
+		doesn't run as admin, we can drag-and-drop from explorer.
+
+
+
+	1.5
+
+		We can now import HotKeys and Window Triggers from a file. The logic is
+		fairly decent. If we attempt to import over existing tasks we will be
+		Warned about it, with the option to just get on with it and never be
+		bothered again [Cancel]..
+
+			import_always_overwrites_tasks=true
+
+    Imported scripts are checked for safety and anything potentially dangerous
+    will be flagged for your inspection before importing.
+
+		Added SpeakSelected() command, which will speak whatever text we
+		currently have selected, using the default voice settings.
+
+		Added ClipBoard commands. At last.
+
+		Added OpenTargetDir() Sentinel command. Opens the MoveTo
+		directory, if there was one.
+
+
+	1.4
+
+		We can now set different actions for various file types landing in our
+		Sentinel Folder. Each group has its own command(s)..
+
+			sentinel_task_Archives=<commands to perform on archive files>
+			sentinel_task_Documents=
+			and so on..
+
+		The different groups are archives, documents, images, music, videos and
+		custom. The custom group being whatever we like.
+
+		We can define what extensions belong to the various file types, e.g..
+
+			sentinel_Archives=7z,ace,bz2,gz,rar,sit,tar,tgz,z,zip
+			sentinel_Documents=txt,pdf,doc,ppt,pcx,pbm,ppm,raw,webp
+			sentinel_custom=ini,php,htm,html,js,css
+
+		We can use these named groups for whatever file extensions we like. If
+		we want to use the videos group for 3D files, KeyBind won't complain.
+		In other words, they are all "custom" groups, if we want; only the
+		names of the groups themselves are fixed. And even then, they aren't/
+		We can hack the names of the groups, too. re-write the entire section
+		if you so desire - have a hundred groups!
+
+		If we leave a group's command empty, the default command(s) will be
+		used for that group. You don't /need/ to fill in all, or even /any/ of
+		the commands for /any/ of the groups.
+
+		If our default command ("sentinel_task") is empty, Sentinel is
+		disabled. As well as "rename" and "MoveTo" there is now also "ignore".
+		Any group which is set to "ignore" will be ignored. You could set a
+		command for, say, images, and only images and then set "ignore" as our
+		main Sentinel command..
+
+			sentinel_task=ignore
+
+		In which case KeyBind would only respond to whatever images we have in
+		our images group and ignore all other files.
+
+
+		During rename() operations, it's possible that a file already exists
+		With the same name we are attempting to create. In this case, KeyBind
+		Will keep creating new names (random or sequence, as specified) until it
+		aquires a unique name for our file.
+
+
+		If this happens during a MoveTo() operation, KeyBind will check the
+		/previous/ command that was issued and if it was a rename command, it
+		Will employ the that same method until it can aquire a unique path for
+		the target location.
+
+		Either way, After 100 attempts it gives up and notifies the user about
+		the issue. At this time, this has never happened.
+
+
+		Added user commands for some of the "internal" KeyBind commands, so we
+		can not only access them directly via HotKeys and such, but that our
+		HotKeys can appear in the tray menu. Then you won't forget them!
+
+		ResetSequence()
+		ConfigEditor()
+		OpenDataDir()
+		EditIniFile()
+
+
+		The main color in our color report now follows our current color
+		format preference (including prefix) rather than always showing in web
+		hex.
+
+
+
+
+	1.3
+
+		Added Schedules.
+
+		Think of it as just another trigger for our lovely commands..
+
+		The Schedules facility comes with its own GUI for creating, deleting,
+		importing, exporting and editing our schedules. The schedule editor is
+		available from the KeyBind system tray menu. It is also available as a
+		stand-alone application. Why? ..
+
+		If we want to use drag-and-drop with the schedule editor and run
+		KeyBind as Admin you will be frustrated that we cannot drag-and-drop
+		to/from Explorer, as it does not run as admin. So run KeyBindConfig.exe
+		and we can drag-and-drop to our heart's content.
+
+		Those drag-and-drop capabilities are:
+
+			drag .ini files in to import all their schedule presets (handy for
+			sharing and backup). Dropping multiple files is fine.
+
+			drag in .kc scripts to have their paths inserted into the command
+			input. If you drag multiple files, only the first will be inserted.
+
+
+		You can put commands directly on the command-line when launching
+		KeyBind (as well as script file paths). KeyBind will execute the command
+		immediately. If you prepend the entire command with a pipe "|" KeyBind
+		Will execute at the end of the command.
+
+		This enables us to have a working "test" button in the stand-alone
+		schedules editor, but again, if KeyBind is running as admin, and the
+		stand-alone schedule editor isn't, the stand-alone schedule editor won't
+		be able to launch KeyBind to run those tests. Fun and games, eh!
+
+		Of course, when running the schedule editor from within KeyBind, there
+		is no issue - the tests run internally.
+
+
+
+		Lots of rewiring in this version. All the time code has been redesigned
+		to be more efficient and robust in situations where KeyBind may be
+		running for many months or more..
+
+		For example, when we set a maximum Wait() time, that is stored
+		internally as an actual date and time, rather than beginning a timer for
+		the trigger. You don't care, I know, but it makles *me* feel better!
+
+
+
+	1.2
+
+		There is now a tray menu for our scripts. we can run scripts directly
+		from the tray menu.
+
+
+		We can now use all the Windows TTS API XML commands inside our spoken
+		items. e.g..
+
+			Speak(I can also <rate speed="6">talk really fast</rate>)
+
+		see: https://msdn.microsoft.com/en-us/library/ms717077(v=vs.85).aspx
+
+		This enables us to set speed, absolute speed, pitch, emphasis, volume,
+		Words to be spelled-out, silence, pronounciation and more.
+
+
+		There is a tray menu for choosing our default voice (it can also be set
+		directly inside the spoken text.) we can also add the voice as a 4th
+		parameter in the Speak() command..
+
+			Speak(Some <emph>posh</emph> spoken words|100|4|Hazel)
+
+		If the text is a URL, KeyBind will open the URL and grab text from a
+		point which we can specify by adding an asterisk, like this..
+
+			https://edition.cnn.com/articles*Articles*Regions
+
+		And KeyBind with read the page to you, from "Articles" all the way up to
+		the optional second specified point; "Regions"
+
+
+		Added facility to load text files with Speak() command. Simply use the
+		full path to the file as the "text". we can use @Tokens in our path.
+
+		The spoken text file can contain formatting and XML. See the link
+		directly above for more details. There's also a tutorial here:
+
+		https://www.clarosoftware.com/help/using-microsoft-xml-tags-with-sapi5/
+
+		We can create complex SSML scripts and pass the path to those scripts
+		in our Speak() commands. See this tutorial on SSML..
+
+		https://docs.microsoft.com/en-us/cortana/skills/speech-synthesis-markup-language
+
+
+		Improved the tray menu facility so user HotKeys can now be displayed
+		for any menu function we have created a HotKey for.
+
+
+		We can now use file paths as commands inside script files, so we can
+		have script files calling scriptfiles, and other chaos! En-joy! e.g..
+
+		@ScriptsDir\Examples\Freak.kc
+		Sleep(2000)
+		@ScriptsDir\Examples\Speech\Test1.kc
+		Sleep(2000)
+		@ScriptsDir\Examples\Speech\Test2.kc
+		Sleep(2000)
+		@ScriptsDir\Examples\Speech\Test3.kc
+
+		NOTE: if one of the script files has a Wait() command in it, the
+		following command lines will /not/ wait for that window, but will
+		continue on with their own commands. When the window appears, the script
+		Which was waiting for it will continue on with its commands, as normal.
+
+		Be careful how far you nest scripts. I haven't tested more than a couple
+		of levels and the behaviour beyond that may be undefined!
+
+
+		We can now have comments inside script files. The supplied examples
+		have some comments in them to demonstrate this facility.
+
+
+		Added facility to have KeyBind start with Windows. There is a system
+		tray menu item (tools.. menu) to toggle this setting.
+
+
+	1.1
+
+
+		Added facility to load script files on the command-line. If KeyBind is
+		not running, it will launch and run the script, continue like a normal
+		launch.
+
+		If KeyBind is already running, the script will be passed to the running
+		app for processing.
+
+		We can drag-and-drop script files onto KeyBind (or a shortcut to
+		KeyBind) and have them processed. we can also simply click on them in
+		Explorer and have them run in KeyBind (if we have .kc files associated
+		With KeyBind).
+
+		The possibilities are endless! We could have clickable shortcuts (or a
+		menu somewhere) to scripts contining stuff like..
+
+			Speak(Can you PLEASE close the DOOR!|100|-7)
+
+		Heh.
+
+
+
+	1.0
+
+		Added Wait().
+
+		This was a brain-frying experience but the results are highly
+		satisfactory. This command tells KeyBind to pause execution of our
+		commands sequence until a specified window appears. Use some string
+		Which will match the window title..
+
+			Wait(Control Panel)
+
+		A partial, case-insensitive match is all that is required.=, e.g. to
+		match "B:\Downloads\Games" we could use, for example, "Downloads", /or/
+		"games". For the system control panel, "Control" would be enough.
+
+		Other commands will continue to process while KeyBind waits for our
+		particular window to come to the front. KeyBind will wait indefinitely,
+		in fact, at least currently. I may add an option for max wait time.
+
+		You will be unable to repeat the trigger (HotKey/Window) which began the
+		Waiting, until the first command queue has been completely processed.
+
+		Multiple triggers can each have different command queues waiting for
+		different (or the same) window. No problem.
+
+		Attempts to repeat a trigger while its command set is still running will
+		be ignored by KeyBind.
+
+		Like I say, it was no fun, so please use this feautre a *lot*! ;o)
+
+
+		Added command scripts.
+
+		Rather than put command sequences in one long line in our prefs, we
+		can instead use a file path as our command..
+
+			^!+4=@DataDir\Scripts\control.kc
+
+		If KeyBind discovers a file path as our command, it will attempt to
+		load the file as a command script. And yes, we can use path @Tokens.
+
+		A command script is simply a plain text file with a command on each
+		line, like this..
+
+			KeySpeed(65)
+			Text(do ya think I'm control? )
+			Wait(Control|15s)
+			Sleep(2000)
+			Activate(Notepad++)
+			KeySpeed(400)
+			Text(???)
+			Pause(900)
+			KeySpeed(40)
+			Text(\nwell do ya?)
+
+		Of course, that script does nothing useful, but it lets you see how
+		things work. A command script and a command sequence in the ini file
+		are exactly the same except the "**" has been replaced by "\r\n"
+		linebreaks!
+
+		Note, in a real commands file, the commands are hard-left!
+
+
+		It doesn't matter what type of linebreak we use in our command file,
+		so long as it is plain text it will work. I've been using a ".kc"
+		extension for these files. (".kc" is the extension used by an obsolete
+		cross-platform language for working with MIDI - I think it's safe to use
+		it again). Currently these files will simply open in notepad (or
+		Whatever we have set as our preferred text editor) to be edited.
+
+
+		Added ability (tray menu) to associate ".kc" files with KeyBind. They
+		also have a cute icon. In the future, KeyBind will be able to run these
+		files from the command-line, drag-and-drop, etc..
+
+
+		Added a cool window dimensions plucker. Once activated, a ToolTip
+		appears, showing the position and dimensions of whatever window is under
+		the mouse. The ToolTip sticks to the top-left of whatever window is
+		being measured. Click and those dimensions are copied into our
+		clipboard. Simple. And very handy, especially for creating KeyBind
+		Window mover prefs!
+
+		We can access this dimensions plucker from the System Tray Menu. We
+		can also set it as a command, have it on a HotKey. The command is
+		Dimensions()..
+
+			^!+0=Dimensions()
+
+		As a cute little extra feature; if we have the plucker setup on a
+		global HotKey, that shortcut will appear in our tray menu..
+
+			"Pluck Window Dimensions		Ctrl+Alt+Shift+0"
+
+
+
+
+		All current commands:
+
+		text, date, launch, winmove, screensaver, mousemove, MouseClick,
+		CopyAppend, SelectWord, DoubleClick, url, magpicker, pause/sleep,
+		activate, keyspeed, wait, dimensions, speak
+
+
+	0.9
+
+		Added "Window Triggers" which will action commands when particular
+		Windows become active. Currently it performs said actions every time
+		the window becomes active, but I'll be looking into this.
+
+		[Window Triggers] is the section for these. Inside are a list of all the
+		Windows we would like to trigger actions for. On the left, a string
+		Which will match the window's title and on the right, the command..
+
+			[Window Triggers]
+			Downloads=WinMove(@DesktopWidth/5+4,@DesktopHeight/4-64,@DesktopWidth/1.25,@DesktopHeight/2+128)
+
+		This would match any window with "Downloads" anywhere in its title.
+
+		We can do multiple commands for each window, they will all activate in
+		sequence, e.g., when Downloads comes to the front, two of these action..
+
+			[Window Triggers]
+			Downloads=WinMove(@DesktopWidth/5+4,@DesktopHeight/4-64,@DesktopWidth/1.25,@DesktopHeight/2+128)
+			Chrome=^t
+			Research=WinMove(0,12,@DesktopWidth/2,@DesktopHeight-20)
+			Downloads={end}
+
+		We don't need to group them all together, KeyBind will handle it.
+
+		Yes, we can have multiple settings with the exact same name inside a
+		single ini [section]. No-No! Don't worry about it. KeyBind doesn't mind.
+
+		OKAY, we can now also have the commands actioned only one time when the
+		Window first appears. KeyBind will remember which windows have triggered
+		commands. If we close the window, KeyBind will forget about it, and if
+		we open it again, KeyBind will process its commands again. Groovy.
+
+		We can choose which protocol suits you best, though I would imagine
+		most users would prefer the default; "once". "always" was the original
+		functionality, so it seems silly to take it out; could be handy for
+		someone, temporary debugging and tweaking perhaps. Useful for setting up
+		a window position /precisely/, but quickly annoying for normal use.
+
+		We can set the master trigger protocol to "once" and override this to
+		"always" inside individual settings, if required, prepending the title
+		match string with an asterisk ("*") character, e.g..
+
+			[Window Triggers]
+			Downloads=WinMove(@DesktopWidth/5+4,@DesktopHeight/4-64,@DesktopWidth/1.25,@DesktopHeight/2+128)
+			*Downloads={F5}{End}
+
+		The first command fires only once, the second command; every time the
+		Window is activated.
+
+
+		Normally, KeyBind does a partial match of window titles but we can
+		force it to do an *exact* match by prepending the title match string
+		With a pipe, e.g..
+
+			[Window Triggers]
+			|Downloads=WinMove(@DesktopWidth/5+4,@DesktopHeight/4-64,@DesktopWidth/1.25,@DesktopHeight/2+128)
+			Downloads={F5}{End}
+
+		The first command will match "Downloads" but NOT "B:\Downloads". we can
+		combine the two flags..
+
+			[Window Triggers]
+			*|Downloads={F5}{End}
+
+
+		Added more menu items. we can now toggle the reporting to file/clip as
+		Well as whether or not to open the file on updates.
+
+
+		Added Sentinel Facility. This watches a folder and if files appear
+		in that folder, KeyBind performs actions on them. Currently two actions
+		are available, "Rename" and "MoveTo".
+
+			do_sentinel=true
+			sentinel_folder=B:\TEMP\Watched
+			sentinel_task=rename,MoveTo(Z:\TEMP\DUMP)
+
+		These three ini settings control the whole thing. Enable/Disable folder
+		Watching, the folder to watch, and what to do with files discovered in
+		there. In the sentinel_task we can have multiple commands separated
+		by commas - they will be performed in order.
+
+		We can also set:
+
+			sentinel_rate=<how often to check, in seconds>
+
+		"rename" can currently do one of two things: generate a random name or
+		create a numeric sequence. For a random name do:
+
+			rename(@Random)
+
+		We can set the maximum length of the name by sending an optional second
+		parameter. Here we set it to 10 characters (the minimum is usually 4,
+		though we can change this master setting inside the ini file)..
+
+			rename(@Random|10)
+
+		For a numeric sequence do:
+
+			rename(@Sequence)
+
+		This would rename files to 0.ext, 2.ext, 3.ext. we can pad out the
+		numbers to as many digits as you like, e.g. to 5 digits..
+
+			rename(@Sequence|5)
+
+		This would rename files to 00000.ext, 00001.ext, 00002.ext, and so on.
+
+		If the file aleady exists in the destination, no worries. Next time
+		around, KeyBind will up its number and try again and keep trying until
+		it can copy the renamed file over to the destination.
+
+		We can reset the sequence counter from the system tray menu.
+
+		During rename operations, file *extensions* are not altered in any way.
+
+		This facility is especially designed for use when collecting lots of
+		resources that all have the same name, like eBay Auction page images,
+		for example. With this facility, we simply drag them from our browser
+		into our Sentinel Folder and let KeyBind take care of the rest.
+
+
+		Added a suspend option. This is in the tray menu. When this is checked,
+		all HotKeys, window triggers and Sentinel actions will cease, keys
+		Will be released. Handy for troubleshooting. If you quit KeyBind in a
+		suspended state, it will remain that way at next launch.
+
+
+		Added command sequences. Separate commands with a double asterisk. e.g..
+
+		^!+p=Launch(|SystemPropertiesAdvanced.exe)**Pause(500)**Activate(System)**Pause(500)**^{tab}**Pause(50)**{tab}{tab}{tab}{space}{down}{enter}
+
+
+		Added Activate() and Pause() (we can also use Sleep(), same thing)
+
+
+		All current HotKey/Window commands:
+
+		text, date, launch, winmove, screensaver, mousemove, MouseClick,
+		CopyAppend, SelectWord, DoubleClick, url, magpicker, activate,
+		pause/sleep,
+
+
+
+	0.8
+
+		Added a groovy Magnifier-Color-Picker we can call up when we need to
+		grab a color value from somewhere on our screen.
+
+			^!+c=magpicker
+
+		This is useful. Hit our chosen HotKey and a magnifier window pops up
+		at our mouse's side, magnifying the square under the mouse and
+		displaying the hex value of the color currently under the mouse.
+
+		When we *click* the value is (optionally) copied to the clipboard.
+
+		We can choose whether or not to include the prefix, where applicable,
+		e.g. "#" -> "#ff92a6" for a web color.
+
+		We can also choose to create a color report with each sample you take,
+		basically a list of ALL the converted color values available..
+
+			RGB Int
+			AutoIt RGB
+			AutoIt BGR
+			Delphi Hex
+			Visual C++ Hex
+			RGB Float
+			Hue/Sat/Lum
+			CMYK
+			Web Hex
+
+		This is saved to a plain text file in a location of our choosing and
+		optionally opens imiddiately on each capture.
+
+		Added tray menu items for the color output format so it's easy for users
+		to change formats without having to edit their inii file.
+
+		All current commands:
+				text, date, launch, winmove, url, screensaver, mousemove,
+				MouseClick, SelectWord, DoubleClick, CopyAppend, magpicker
+
+
+
+	0.7
+
+		We can now send mouse movements and mouse clicks. The ini contains all
+		the juicy details. For simple mouse move we can set x, y, relative /
+		absolute motion, speed. For the clicks we can also set which mouse
+		button clicks and number of clicks. e.g..
+
+				^!a=MouseClick(100|0|relative|25|m|2)
+
+
+		A new command, "CopyAppend" appends whatever text we have selected in
+		our app and appends it to whatever is already in the clipboard. Only
+		Works for text, of course. KeyBind is careful not to mix our new text
+		With anything non-text and will happily abort the operation.
+
+			^+c=CopyAppend
+
+		If our text editor doesn't have it, this is SUPER-USEFUL! Even if it
+		does, it's still useful.
+
+		All current commands:
+				text, date, launch, winmove, url, screensaver, mousemove,
+				MouseClick, SelectWord, DoubleClick, CopyAppend
+
+
+
+	0.6
+
+		KeyBind now uses my common functions include (cel.au3), making it a fair
+		bit smaller. Remember to put cel.au3 next to KeyBind.au3 if we are
+		compiling ourself!
+
+
+		Added the ability to launch items from HotKeys. See inside KeyBind.ini
+		for much more details about how to launch all sorts of things.
+
+
+		A few new options for users; SendKey timing override and more.
+
+		We now have the option to have all the informative comments stripped
+		from our ini file when it is updated. I haven't tested this a great deal
+		but it looks to work fine. Experts will appreciate this touch!
+
+
+		We can adjust the key delay, both the delay between and the held-down
+		delay of each sent keystroke.
+
+		We can now choose to have a "clean ini" which will (when it is updated
+		by a higher version of KeyBind (or you just edit the ini to a lower
+		version to force it NOW!)) remove all the informative comments from our
+		ini file, so we can see only the prefs themselves. Once we are
+		familiar with all the prefs, this may be preferred. The file sure is
+		smaller, anyway.
+
+
+		We can disable the CAPSLOCK ToolTip info that pops up. KeyBind will
+		still save the information to a temporary file in the data directory.
+
+
+		We can now set a Startup Command which will be activated when KeyBind
+		launches. Same rules as for other commands.
+
+
+		Added commands:
+
+			Url()			e.g.	^!{home}=Url(https:\\google.com)
+			screensaver		Starts our current screensaver.
+			Text()			Sends Plain Text As-Is. "!" = "!", not Ctrl.
+
+		All current commands: text, date, launch, winmove, url, screensaver
+
+		We can now use @date as a token inside our plain Text() strings to
+		type out the date into whatever document we are in.
+
+
+
+	0.5
+
+		It's ready for use now. I find myself nipping into the ini file to add
+		Key bindings for my favourite apps, and they work. Joy of efficiency!
+
+
+
+		Fixed the ToolTip info to properly show title and class for the window
+		under the mouse, not the class for the currently active window, which
+		may not be the same thing.
+
+		When we hit the CAPSLOCK and KeyBind pops up the info ToolTip, it will
+		also save that information to a plain text file in the data directory
+		(by default). This will make it easier for us to copy and paste the
+		info into the ini file.
+
+		This file is deleted at launch time, to prevent hugeness.
+
+		When running the compiled version (.exe) in debug mode we will now get
+		our debug output in a text file. This file can get quite big. we can
+		enable debugging for the compiled version by hacking the setting into
+		the ini file..
+
+			do_debug=true
+
+		Note: If we select the DEBUG item from the tray menu, it will open the
+		debug log in our preferred text editor (for that extension). If we are
+		/not/ running the compiled version, the log folder opens.
+
+		KeyBind will now do some rudimentary checking on the coordinates given
+		for the winmove function. If a window had to be "fixed" to get it back
+		on-screen, a splash screen will pop up to let us know this, so we can
+		fix it. Click anywhere to dismiss that splash.
+
+		We can hack the location of this info file, as well as the debug dump
+		file, in the ini. The default values are..
+
+
+			info_file=@DataDir\KeyBind_Window_Info.log
+			dump_file=@DataDir\debug_dump.log
+
+		The @DataDir token is switched at run-time for the actual location of
+		our data directory, probably..
+
+			C:\Users\<our-NAME>\AppData\Roaming\corz\KeyBind
+
+		We can use the following @tokens in location prefs..
+
+			@DataDir			Path to KeyBind user data directory.
+			@DesktopDir			Path to current user's Desktop.
+			@HomeDrive 			Drive letter of drive containing current user's
+								home directory.
+			@HomePath 			Directory part of current user's home directory.
+								To get the full path, use in conjunction with
+								@HomeDrive.
+			@MyDocumentsDir 	Path to My Documents target.
+			@TempDir 			Path to the temporary files folder.
+			@UserProfileDir 	Path to current user's Profile folder.
+
+		NOTE: The debug log is deleted automatically at launch time. If you need
+		to read it later, copy it before you (re)launch KeyBind!
+
+
+	0.4
+
+		Lots of internal reqiring to make KeyBind more efficient and versatile.
+
+		Debugging is now all to the console. Most text editors can do this.
+		Editplus is easy. Notepad++ with the NPPExec plugin is quite good. Open
+		the console window and enjoy.
+
+		NOTE: If you open and close the About Box, KeyBind will reload all its
+		HotKeys. Changing individual hotkey instructions needs no kind of reload
+		- they are always re-read at the moment the hotkey is sent, but adding
+		new keys and sections, deleting keys and such requires a reload.
+		Reloading from the tray menu is quickest.
+
+		If you hit the CapsLock key, a small ToolTip will pop-up telling you
+		about the window currently under the mouse. This is particularly useful
+		for ascertaining section [names] for use in KeyBind.ini.
+
+		There is now a special "date" keyword which will insert the date at the
+		caret position. we can set the date format inside the main [KeyBind]
+		section, using standard AutoIt string format and @date tasks, e.g.
+		date=@Year & "-" & @Mon & "-" & @Mday
+
+			^!d=Date()
+
+		We can also use the "text" keyword, like so:
+
+			^!s=Text(This is the text to insert)
+
+		It's fairly rudimentary, but will enable us to insert oft-used snippets
+		of text into whatever document/form we are in. Don't expect to do
+		anything fancy. The first and last characters "()" (required) are simply
+		lopped off so we can easily use braces inside the text, even at the
+		ends, like so..
+
+			^!s=Text((This is the text to insert))
+
+		We can send text without using Text(), but any "special" characters
+		Will be converted with sometimes disastrous results! Using the Text()
+		command ensures our plain text is just that: plain, raw, as-is.
+
+
+	0.3
+
+		We can bow toggle debug mode from inside the ini file. when we are in
+		debug mode, a new item will appear in the tray to let you know about
+		this. Also, a zillion dialogs will hint at it. If we are running the
+		compiled .exe, you get an extra dialog at the start, because a zillion
+		isn't enough.
+
+		We are now required to use proper curly bracket format inside the ini
+		file. This allows users to create more complex shortcuts if they desire.
+
+		There is now a routine to handle window movements, which we can specify
+		With the "winmove" keyword, like so..
+
+			^j=WinMove(116|12|@DesktopWidth-216|@DesktopHeight-20)
+
+		Which would set the current window to x=116, y=12, width=..
+
+		Aha! Yes! we can use @Tokens (@Tasks) to specify some value relative
+		to the current desktop width or height. we can use any arithmetic, e.g.
+		@DesktopWidth/2 or @DesktopWidth*0.75, and we can use this for any of
+		the four values: x,y,w,h.
+
+		Don't put spaces inside the brackets - I haven't coded for that.
+
+		We can now set keys inside a [Global] ini section. The keys will apply
+		to ALL apps. Handy for window movers.
+
+		NOTE: Keys set inside app [sections] will override global keys.
+
+		KeyBind will now automatically load all keys at initialisation. This is
+		major. Previously, the only way to specify a key was to hard-code it in.
+		Now anyone can set any keys, and their resulting strokes from the ini
+		file.
+
+
+	0.2
+
+		We can now use a window class name directly in the ini, e.g.
+
+			[<Class:MediaPlayerClassicW>]
+			{Esc}=!x
+
+		This would send the Alt+x combination to Media Player Classic
+		Home-Cinema, which has the title of the media object in its title bar,
+		making it tricky to target. No more!
+
+		Note: angle brackets <> instead of the square brackets [], as we are
+		already inside square brackets, inside an [ini section name]. KeyBind
+		Will recognise and convert our angle brackets.
+
+		Added Reload function. Available from the tray menu. Currently KeyBind
+		examines the ini at every customised keystroke, so any updates we make
+		to these keys action immediately. we can joyfully ktest and tweak.
+
+		However, if we add /new/ keys, KeyBind will not recognise them until it
+		has reloaded the app [section]. To get new keys, we need to reload.
+
+		I should add, the contents of the ini file will most likely be in our
+		system's memory anyway, particularly for oft-used functions, like Esc in
+		Chrome or whatever.
+
+		NOTE: If we launch a fresh copy of KeyBind, it will automatically kill
+		the old process, the same as a reload from the tray menu.
+
+
+	0.1
+
+		Basic ability to understand shortcut-presssed=New-Keys pairs from an ini
+		file and SEND those new keys to the specified apps.
+
+		"Explorer" is internally mapped to "[CLASS:CabinetWClass]", for now - I
+		Will add the ability to used named window class names directly in the
+		ini file, later.
+
+
+
+Bugs & Foibles..
+
+  No known bugs.
+
+
+A Note for Tinkerers..
+
+	If we are playing with the source coce (good for you!) be mindful when we
+	testing commands with the uncompiled version, which will probably not be
+	running as administrator, which is a clue to the potential issue you may
+	face. Once compiled, running as admin, the command works great!
+
+	Also note, when launching the non-compiled version, it will not be able to
+	kill a compiled version already running, for the same reason. That will be
+	automatically killed by an .exe running as admin, or by the pre-compile
+	process commands, which run in an elevated state.

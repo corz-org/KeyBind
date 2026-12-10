@@ -1,0 +1,13 @@
+; Clipboard viewer v1.0.1
+; Opens Notepad, cuts two typed lines into the clipboard pile with
+; CutAppend(), then opens the slots viewer. Nothing is saved.
+
+Launch(notepad.exe)
+Wait(Untitled - Notepad|4s)
+First demo line
++{HOME}
+CutAppend()
+Second demo line
++{HOME}
+CutAppend()
+ClipBoardSlots()

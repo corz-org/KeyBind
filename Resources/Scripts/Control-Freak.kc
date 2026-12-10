@@ -1,0 +1,18 @@
+; This is a KeyBind Script file. 
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+KeyDelay(65)
+Launch(notepad.exe)
+Wait(Notepad|3s)
+Text(do ya think I'm a control freak? )
+Launch(control.exe)
+Wait(Control|3s)
+Activate(Control)
+Sleep(2000)
+CloseWindow(Control)
+Activate(Notepad)
+KeyDelay(400)
+Text(???)
+Pause(900)
+KeyDelay(40)
+Text(\nwell do ya?)

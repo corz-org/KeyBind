@@ -1,0 +1,5 @@
+; This is a KeyBind Script file. 
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+Speak(Great Expectations by Charles Dickens|100|0|Microsoft George)
+Speak(https://www.gutenberg.org/files/1400/1400-0.txt*My father’s family*End of the Project Gutenberg EBook|100|0|Microsoft George)

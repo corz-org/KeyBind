@@ -1,0 +1,73 @@
+<voice emotion='happy'>the sun is shining.</voice>
+<voice emotion='sad'>Winter is Coming!</voice>
+
+<volume level="50">
+This text should be spoken at volume level fifty.
+   <volume level="100">
+      This text should be spoken at volume level one hundred.
+   </volume>
+</volume>
+
+<volume level="80"/>
+All text which follows should be spoken at volume level eighty.
+
+<rate absspeed="5">
+   This text should be spoken at rate five.
+   <rate absspeed="-5">
+      This text should be spoken at rate negative five.
+   </rate>
+</rate>
+<rate absspeed="0"/>
+
+<rate speed="5">
+   This text should be spoken at rate five.
+      <rate speed="-5">
+         This text should be spoken at rate zero.
+      </rate>
+</rate>
+
+<pitch absmiddle="5">
+This text should be spoken at pitch five.
+   <pitch absmiddle="-5">
+      This text should be spoken at pitch negative five.
+   </pitch>
+</pitch>
+
+<pitch absmiddle="10"/>
+
+<pitch middle="5">
+This text should be spoken at pitch five.
+   <pitch middle="-5">
+      This text should be spoken at pitch zero.
+   </pitch>
+</pitch>
+
+<emph> boo </emph>!
+
+<spell>
+These words should be spelled out.
+</spell>
+
+These words should not be spelled out.
+
+Five hundred milliseconds of silence <silence msec="500"/> just occurred.
+
+<context id="date_mdy"> 03/04/01 </context> should be March fourth, two thousand one.
+<context id="date_dmy"> 03/04/01 </context> should be April third, two thousand one.
+<context id="date_ymd"> 03/04/01 </context> should be April first, two thousand four.
+
+<voice required="Gender=Female;Age!=Child">
+	A female non-child should speak this sentence, if one exists.
+</voice>
+
+<voice required="Age!=Teen">
+   A teen should speak this sentence - if a female, non-child teen is present, she will be selected over a male teen, for example.
+</voice>
+
+<voice required="Language=409">
+	A U.S. English voice should speak this.
+</voice>
+
+<lang langid="409">
+   A U.S. English voice should speak this.
+</lang>

@@ -1,0 +1,15 @@
+; Choices and loops v1.0.1
+; ChoiceBox returns the button text. If chooses a list of prices. ForEach
+; supplies each price as @Item and returns the number of completed items.
+
+VarAssign(kb_show_me_total|0)
+ChoiceBox(Show Me - Pick an order|Add up a sample order.\nCoffee and cake: 3 + 4.\nLunch for three: 9 + 12 + 6.|Coffee and cake|Lunch for three)
+VarAssign(kb_show_me_order|@ExitValue)
+If(@kb_show_me_order)
+    If(@kb_show_me_order|Coffee and cake)
+        ForEach(3\n4|VarAssign(kb_show_me_total|@kb_show_me_total+@Item))
+    Else()
+        ForEach(9\n12\n6|VarAssign(kb_show_me_total|@kb_show_me_total+@Item))
+    EndIf()
+    MessageBox(Show Me - @kb_show_me_order|Items: @ExitValue\nTotal: @kb_show_me_total\n\nTry the other choice to run the other branch.)
+EndIf()

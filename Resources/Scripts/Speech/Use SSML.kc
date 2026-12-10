@@ -1,0 +1,4 @@
+; This is a KeyBind Script file. 
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+speak(@datadir\Scripts\Examples\Speech\Proper SSML.xml|100|0)

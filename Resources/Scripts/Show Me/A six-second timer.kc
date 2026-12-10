@@ -1,0 +1,5 @@
+; A six-second timer v1.0.0
+; The Task after the pipe belongs to this timer. CountDown returns as soon
+; as the timer opens, so you can carry on while it counts down.
+
+CountDown(6s|Speak(Time is up.|50))

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Activation report template version 0.1.59 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyBind __TITLE__</title>
+<link rel="icon" type="image/x-icon" href="KeyBind.ico">
+<link rel="stylesheet" href="KeyBind.css">
+<style>
+.report-edit {visibility:hidden;opacity:var(--edit-delete-opacity)}
+.sentinel-card:hover .report-edit,.sentinel-card:hover .report-delete {visibility:visible}
+.report-edit:hover:not(:disabled) {opacity:1}
+#reportBackToTop {position:fixed;right:1rem;bottom:1rem;z-index:40;font-size:var(--font-size-back-to-top);font-weight:var(--font-weight-extra-bold);line-height:1;background:none;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:var(--back-to-top-transition);color:var(--accent)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {#reportBackToTop {background-image:var(--back-to-top-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}}
+#reportBackToTop.show {opacity:var(--back-to-top-opacity);pointer-events:auto}
+#reportBackToTop.show:hover {opacity:1;filter:none;box-shadow:none}
+#reportBackToTop:focus {outline:none;box-shadow:none}
+@media print {.report-edit,#reportBackToTop {display:none}}
+</style>
+</head>
+<body>
+<main class="sentinel-report" data-server="__SERVER_ENABLED__" data-report-revision="__REPORT_REVISION__">
+<h1>__TITLE__<span class="title-state__STATUS_CLASS__">[__STATUS_SHORT__]</span><button type="button" id="refresh" title="Refresh this report from current KeyBind data, retaining filters and expanded details.">Refresh</button></h1>
+<div class="summary">__SUMMARY____NEW_BUTTON__</div>
+<div class="controls">
+<label>Search<input id="search" title="Show items whose names, settings or Task text contain this text. Combine with the other filters; no configuration is changed." type="search" placeholder="Search all settings and tasks"></label>
+__SCOPE_FILTER__
+<label class="period">Kind<span class="report-select"><select id="kind" title="Show one type of item, or all types. This only filters the report.">__KINDS__</select></span></label>
+<label class="period">State<span class="report-select"><select id="state" title="Show items enabled or disabled in the saved configuration. Enabled items may also be affected by suspension or their master switch."><option value="">All states</option><option>Enabled</option><option>Disabled</option></select></span></label>
+</div>
+<div id="cards">__CARDS__</div>
+<p id="empty" hidden>No matching entries.</p>
+<footer><p class="report-help">__REPORT_HELP__</p><p class="meta">Snapshot generated: __GENERATED__ (local time)</p></footer>
+__SERVER_PLAYGROUND__
+</main>
+<footer class="report-keep-alive">__SERVER_KEEP_ALIVE__</footer>
+<button id="reportBackToTop" type="button" title="Back to top" aria-label="Back to top">&#9650;</button>
+<template id="report-hotkey-activators"><select>__HOTKEY_ACTIVATORS__</select></template>
+<script src="KeyBind.js"></script>
+</body>
+</html>

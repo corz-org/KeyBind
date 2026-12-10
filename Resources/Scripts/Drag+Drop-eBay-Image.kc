@@ -1,0 +1,20 @@
+; This is a KeyBind Script file.
+;
+; For more information, see: http://corz.org/windows/software/KeyBind/
+;
+; This script will click an eBay main aution page thumbnail, wait for the full-
+; screen pic to appear and then drag that image into a folder open on your
+; desktop, far-left, middle, overlapping the edge. Then it will move the mouse
+; back to the right-hand side of the eBay page and click there (to activate
+; the browser and potentially load the "next" image). You may need to tweak the
+; positions/timings, and I definitely recommend some custom CSS for your eBay
+; previous/next arrows, which are TINY. MY arrows fill the entire height of the
+; page, top-to-bottom, and are 100 pixels wide! Ahh.. TamperMonkey.
+;
+MouseMove(290|320|a|0)
+Click()
+Sleep(750)
+ClickDrag(@Center|@Center|3|@Center|l|3)
+Sleep(750)
+MouseMove(@DesktopWidth-20|@Center|a|1)
+Click()

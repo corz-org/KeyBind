@@ -1,0 +1,12 @@
+; Speech and sound v1.0.0
+; Speak uses your default voice and waits for it to finish. The melody
+; then plays one note at a time, followed by a three-note chord.
+
+Speak(Three notes in a row. Then all three together.|50|0|-|true)
+Beep(523|dur=160ms|vol=22|wave=triangle)
+Pause(210)
+Beep(659|dur=160ms|vol=22|wave=triangle)
+Pause(210)
+Beep(784|dur=160ms|vol=22|wave=triangle)
+Pause(250)
+Chord(523|dur=600ms|vol=24|wave=triangle;659|dur=600ms|vol=24|wave=triangle;784|dur=600ms|vol=24|wave=triangle)

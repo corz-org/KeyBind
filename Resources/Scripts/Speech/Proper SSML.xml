@@ -1,0 +1,19 @@
+<speak version="1.0"
+ xmlns="http://www.w3.org/2001/10/synthesis"
+ xml:lang="en-US">
+	<s>
+		Your order for <prosody pitch="+1st" rate="x-slow" volume="100">8 books</prosody> 
+		will ship tomorrow.
+	</s>
+	<p>
+		Your <say-as interpret-as="ordinal"> 1st </say-as> request was for <say-as interpret-as="cardinal"> 1 </say-as> room
+		on <say-as interpret-as="date" format="mdy"> 10/19/2010 </say-as>, with early arrival at <say-as interpret-as="time" format="hms12"> 12:35pm </say-as>.
+	</p>
+	<p>
+		<audio src="https://corz.org/windows/software/checksum/files/alert%20wavs/success-identify.wav"/> 
+		Thanks for offering your opinion. Please begin speaking after the beep. 
+
+		<audio src="https://corz.org/windows/software/checksum/files/alert%20wavs/success-r2d2.wav"> 
+		Could not play the beep, please voice your opinion now. </audio>
+	</p>
+</speak>

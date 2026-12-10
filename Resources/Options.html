@@ -1,0 +1,382 @@
+<!doctype html>
+<!-- KeyBind Options page version 0.1.191 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyBind Options</title>
+<link rel="icon" type="image/x-icon" href="KeyBind.ico">
+<link rel="stylesheet" href="KeyBind.css">
+<style>
+main.sentinel-report {position:relative;max-width:var(--options-max-width);margin-inline:0;padding-left:clamp(.875rem,2vw,2rem);padding-right:.5rem;padding-bottom:0}
+main.sentinel-report h1 {color:var(--header)}
+#refresh {position:absolute;top:.67rem;right:.67rem;margin:0;z-index:1}
+html {scrollbar-gutter:auto}
+.server-keep-alive-option:has(select:disabled) {opacity:var(--disabled-control-opacity)}
+body {position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.options-content {overflow:auto}
+.options-footer {margin:0;padding:.5rem;gap:.25rem 1rem}
+.options-footer .meta {position:static;margin:0 0 0 auto}
+.options-footer #server {margin:0;opacity:.3}
+.options-footer #server:hover,.options-footer #server:focus-within {opacity:1}
+@media print {body {position:static;display:block}.options-content {overflow:visible}.options-footer {display:none}}
+#cards {--option-number-width:4.25em;position:relative;display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:flex-start}
+#cards > .sentinel-card {position:relative;flex:0 1 auto;width:var(--options-card-default-width);min-width:0;max-width:100%;box-sizing:border-box;padding:var(--options-card-padding)}
+#cards .card-width-controls {position:relative;display:flow-root;grid-column:1/-1;min-width:0;contain:inline-size}
+#cards .card-width-toggle {position:absolute;left:calc(.125rem - var(--options-card-padding));top:calc(var(--options-card-padding) - 1.125rem);width:1rem;height:1rem;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted);font-size:var(--font-size-normal);line-height:var(--card-width-toggle-line-height);cursor:pointer}
+#cards .card-width-toggle span {opacity:0;pointer-events:none}
+#cards .card-width-toggle:hover span,#cards .card-width-toggle:focus-visible span {opacity:var(--drag-and-resize-opacity)}
+#cards .card-width-panel {margin-top:var(--options-card-padding);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#cards .card-width-panel[hidden] {display:none}
+#cards .card-width-slider {flex:1 1 4rem;display:block;width:auto;max-width:100%;min-width:0;margin:0;padding:0;box-sizing:border-box}
+#cards .card-width-reset {flex:none;white-space:nowrap}
+#cards .sentinel-card h2 {cursor:grab;flex:none;color:var(--muted)}
+#cards .sentinel-card header {flex-wrap:nowrap;align-items:center}
+#cards .group-result {display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:1.95rem;font-size:var(--font-size-option-status);line-height:var(--option-status-line-height);font-weight:var(--font-weight-bold);flex:1;min-width:0;text-align:right}
+#cards .group-status,#cards .group-substatus {max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cards .group-substatus {font-size:var(--font-size-option-substatus);line-height:var(--option-substatus-line-height);font-weight:var(--font-weight-normal)}
+#cards .group-result:empty:not(.is-saving) {display:block;visibility:hidden}
+#cards .sentinel-card > dl,#cards .sentinel-card > .io-buttons {margin:.65rem 0 0}
+#cards .sentinel-card dl > div {display:contents}
+#cards .sentinel-card.dragging {opacity:var(--drag-and-resize-opacity)}
+#cards dl {display:grid;grid-template-columns:minmax(0,max-content) minmax(min(100%,var(--option-control-width,var(--option-number-width))),1fr);gap:.4rem .5rem}
+#cards dt {min-width:0;margin:0;align-self:center}
+#cards dt:has(> button:only-child) {grid-column:1/-1}
+#cards dt > button {max-width:100%;white-space:normal}
+#cards dd.opt-val:empty {display:none}
+#cards dd.opt-val {display:flex;gap:.5rem;align-items:center;justify-content:flex-end;flex-wrap:nowrap;min-width:0;margin:0}
+#cards input[type="number"] {width:var(--option-number-width);max-width:min(100%,var(--option-number-width));min-width:0;flex:0 1 var(--option-number-width)}
+#cards input[data-key="record_max_events"] {width:calc(var(--option-number-width) + .5rem);max-width:calc(var(--option-number-width) + .5rem);flex-basis:calc(var(--option-number-width) + .5rem)}
+#cards .report-select,#cards select {max-width:100%;min-width:0}
+#cards .opt-control,#cards dd.opt-val label {min-width:0}
+#cards dd.opt-val > .option-fill {width:0;min-width:0;max-width:100%;flex:1}
+#cards .option-fill > select {width:100%}
+.sentinel-card dd.opt-val.font-val .font-name {flex:1 1 100%;min-width:0}
+.sentinel-card dd.opt-val.font-val .font-dims {display:flex;gap:.5rem;flex:1 1 12em;min-width:0}
+.sentinel-card dd.opt-val.font-val .font-dims input[type="number"] {flex:1;min-width:0}
+#cards dd.opt-val input:is([type="text"],[type="password"]) {width:100%;flex:1 1 auto;min-width:0;max-width:none}
+.sentinel-card dd.opt-val select {flex:0 1 auto;min-width:0}
+.sentinel-card dd.opt-val input[type="checkbox"] {flex:none;width:1.0625rem;height:1.0625rem;margin:0.125rem;padding:0}
+#cards > [data-group="12"] {display:grid;grid-template-columns:minmax(0,max-content) minmax(calc(.5em + .125rem),3.25em) minmax(min-content,1fr) minmax(calc(.5em + .125rem),3.25em);column-gap:.5rem}
+#cards [data-group="12"] header {grid-column:1/-1}
+#cards [data-group="12"] dl {grid-column:1/-1;grid-template-columns:subgrid}
+#cards [data-group="12"] dd.opt-val {grid-column:2/-1}
+#cards [data-group="12"] dd.opt-val > input[type="text"] {width:0;flex:1 1 16em;max-width:none}
+#cards .hiit-options {grid-column:1/-1;display:grid;grid-template-columns:subgrid;contain:inline-size;margin-top:.65rem;min-width:0}
+#cards .hiit-options > label {display:grid;grid-column:span 2;grid-template-columns:subgrid;column-gap:normal;align-items:center;min-width:0;font:inherit;color:var(--muted)}
+#cards .hiit-options > label:nth-child(2) > span {contain:inline-size;text-align:right}
+#cards .hiit-options > label:nth-child(2) > input[type="checkbox"] {justify-self:end}
+#cards .hiit-pips > label:first-child > span {justify-self:start;max-width:100%}
+#cards .hiit-pips > label:nth-child(2) > span {margin-right:calc(var(--hiit-pip-gap,.5rem) - .5rem - var(--hiit-pip-control-width,3.25em) + 1.0625rem)}
+#cards .hiit-options > label > span {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip}
+#cards .hiit-options input[type="number"] {flex:0 0 3.25em;width:3.25em;min-width:0;max-width:100%;box-sizing:border-box;padding-inline:.25em}
+#cards .hiit-options input[type="checkbox"] {flex:none;width:1.0625rem;height:1.0625rem;margin:0;padding:0}
+.option-row-three {display:grid;width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:var(--option-row-columns,repeat(3,minmax(0,1fr)));align-items:center;--option-row-gap:max(0rem,calc((100% - var(--option-row-content-width,0rem))*var(--option-row-gap-scale,0)));gap:var(--option-row-gap);margin:0}
+.option-row-three > label {display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:min(.35rem,max(0rem,calc(100% - var(--option-row-section-width,0rem))));width:100%;min-width:0;margin:0;box-sizing:border-box;font:inherit;color:var(--muted)}
+.option-row-three > label:nth-child(2) {justify-content:center}
+.option-row-three > label:last-child {justify-content:flex-end}
+.option-row-three > label > .option-row-control {flex:0 0 auto;min-width:0;max-width:100%}
+.option-row-three > label > .option-row-caption {flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.option-row-three .option-row-control:has(input[type="number"]) {width:3.25em}
+.option-row-three input[type="number"] {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding-inline:.25em}
+.option-row-three input:is([type="checkbox"],[type="radio"]) {display:block;width:1.0625rem;height:1.0625rem;max-width:100%;margin:0;padding:0;box-sizing:border-box}
+#cards .sentinel-card > .option-row-three {grid-column:1/-1;margin-top:.65rem}
+.opt-result {font-size:var(--font-size-caption);white-space:nowrap;opacity:var(--option-result-opacity)}
+.opt-result:empty:not(.is-saving) {display:none}
+.opt-result.is-saving:not(.group-result)::before,.group-result.is-saving .group-status::before {content:"";display:inline-block;width:.85em;height:.85em;margin-right:.25em;border:var(--focus-width) solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:var(--saving-animation)}
+#cards input[hidden] {display:none}
+#cards [data-group="9"] input[type="text"],#cards [data-group="9"] input[type="password"] {max-width:min(16em,100%)}
+#cards [data-group="9"] .opt-result {white-space:normal;max-width:18em}
+.mail-connection .opt-control,.mail-ssl label {position:relative;display:inline-flex;align-items:center;gap:.35rem}
+.mail-ssl label {font:inherit;color:inherit;flex-direction:row}
+.mail-ssl input {margin:0}
+#mail-test {margin-left:auto}
+#app-access {transform:translateY(.5rem)}
+#cards .sentinel-card > dl.server-security-options {grid-template-columns:minmax(0,max-content) max-content;justify-content:start;column-gap:.5rem;margin:.95rem 0 0 1rem}
+#cards .mail-port input {width:5em;flex:0 1 5em;min-width:0;max-width:100%}
+.report-hotkey-dialog.content-width {width:max-content;max-width:92vw}
+#cards .app-list {max-height:12em;overflow:auto;border:var(--border-width) solid var(--line);border-radius:var(--app-list-radius);padding:.5rem .625rem;background:var(--input-background);width:fit-content;max-width:100%}
+#cards .app-list .authorised-app {display:flex;gap:.75rem;align-items:center;padding:.3rem 0;font-size:var(--font-size-compact)}
+#cards .app-list .app-label {flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cards .app-list .app-kind {white-space:nowrap;color:var(--muted);font-size:var(--font-size-small);font-family:var(--code-font-family);white-space:nowrap}
+#cards .app-list .app-empty {color:var(--muted);font-size:var(--font-size-detail)}
+#cards .general-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.25rem}
+#cards .sentinel-card .general-options > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:.35rem;align-items:center;min-width:0}
+#cards .general-options .recorder-hotkey {min-width:0;max-width:100%}
+#cards .sentinel-card .general-options > .option-font {grid-template-columns:1fr;gap:.35rem;align-content:start;margin-top:.3rem}
+#cards .general-options dd.font-val {display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;justify-content:start}
+#cards .general-options dd.font-val .font-name {width:100%;max-width:100%;min-width:0}
+#cards .general-options dd.font-val .font-dims {display:grid;grid-template-columns:minmax(0,3.5em) minmax(0,max-content) minmax(0,max-content);align-items:center;width:100%;max-width:100%}
+#cards .general-options dd.font-val .font-dims input[type="number"] {width:100%;padding-inline:.25rem}
+#cards .general-options .font-dims label {display:inline-flex;flex-direction:row;align-items:center;gap:.35rem;white-space:nowrap;font-size:inherit}
+#cards .general-options .opt-result {white-space:normal}
+#cards .colors-options {--option-control-width:4em}
+#cards .colors-options input {width:4em;flex:0 1 4em;min-width:0;max-width:100%;box-sizing:border-box}
+#cards .colors-options input[type="color"] {height:2.25rem;padding:.15rem;cursor:pointer}
+@media (max-width:37.5rem) {#cards .general-options {grid-template-columns:1fr}}
+#cards [data-group="10"] input[type="text"] {flex:1;max-width:none;min-width:0}
+#cards [data-group="10"] .sounds-master {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#cards [data-group="10"] .sounds-master > label:last-child {margin-left:auto}
+#cards [data-group="10"] .sounds-master label {display:inline-flex;flex-direction:row;align-items:center;gap:.35rem}
+#cards [data-group="10"] .sound-timing {display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin-top:.75rem}
+#cards [data-group="10"] .sound-timing > label {display:inline-flex;flex-direction:row;align-items:center;gap:.35rem;max-width:100%;margin:0;font:inherit;color:var(--muted)}
+#cards [data-group="10"] .sound-timing > label:last-child {margin-left:auto}
+#cards [data-group="10"] .sound-timing .option-row-control {min-width:0}
+#cards [data-group="10"] .sound-timing input[type="number"] {width:calc(4ch + 1.5em);max-width:100%;padding-inline:.25em}
+#cards [data-group="10"] .sound-disabled {opacity:var(--disabled-control-opacity)}
+#speech-editor .report-hotkey-dialog {width:min(42rem,94vw);box-sizing:border-box}
+#speech-editor .speech-header {display:flex;align-items:start;justify-content:space-between;gap:1rem}
+#speech-editor .group-result {text-align:right;max-width:65%;font-size:var(--font-size-option-status);line-height:var(--option-status-line-height)}
+#speech-editor .group-status,#speech-editor .group-substatus {display:block}
+#speech-editor .group-substatus {font-size:var(--font-size-option-substatus)}
+#speech-editor .speech-raw {display:flex;align-items:center;gap:.35rem}
+#speech-editor .speech-raw input {flex:1;min-width:0}
+#speech-editor .report-hotkey-dialog > label,#speech-editor .speech-fields {position:relative;top:.5rem}
+#speech-editor textarea {width:100%;min-height:6em;box-sizing:border-box;resize:vertical}
+#speech-editor .speech-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.75rem 0}
+#speech-editor .speech-fields input,#speech-editor .speech-fields select {width:100%;min-width:0;box-sizing:border-box}
+#beep-editor .report-hotkey-dialog {width:min(52rem,94vw)}
+#beep-editor .beep-command {display:flex;align-items:center;gap:.5rem}
+#beep-parameters {flex:1;min-width:0;box-sizing:border-box;font-family:var(--command-font-family)}
+#beep-test {flex:none}
+#beep-status {display:block;min-height:2.5em;margin:.5rem 0;font-size:var(--font-size-caption);color:var(--muted)}
+#beep-editor .beep-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:.75rem 0}
+#beep-editor fieldset {min-width:0;margin:0;padding:.4rem;border:var(--border-width) solid var(--line);border-radius:var(--tooltip-radius)}
+#beep-editor legend,#beep-editor legend label {font-size:var(--font-size-caption)}
+#beep-editor legend label {display:inline-flex;flex-direction:row;align-items:center;gap:.3rem}
+#beep-editor .beep-value {width:100%;min-width:0;box-sizing:border-box}
+#beep-editor [data-beep-key="adsr"] {grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+@media print {#refresh {display:none}}
+#cards .recorder-hotkey {max-width:18em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cards .recorder-hotkey:disabled {cursor:default;opacity:var(--disabled-control-opacity)}
+.define-sample-dialog {width:min(70rem,94vw);max-height:90vh;overflow:auto}
+#cards [data-group="8"] input[type="text"] {flex:1;width:100%;max-width:none;min-width:0;box-sizing:border-box}
+#cards [data-group="8"] .web-markers {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem}
+.web-markers .opt-control {min-width:0}
+.web-markers label {font:inherit;color:var(--muted)}
+.web-markers .opt-result {white-space:normal;overflow-wrap:anywhere}
+#define-source {box-sizing:border-box;width:100%;height:55vh;overflow:auto;padding:.5rem;border:var(--border-width) solid var(--line);background:var(--input-background);color:var(--source-text);font:var(--source-font);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#define-source .define-tag {color:var(--source-tag-text)}
+#cards .runtime-options {grid-template-columns:repeat(2,minmax(0,1fr) minmax(0,var(--option-number-width)))}
+#cards .sentinel-card .runtime-options > div {display:grid;grid-column:span 2;grid-template-columns:subgrid;align-items:center;min-width:0}
+#cards .runtime-rate dt {justify-self:end}
+#cards .sentinel-card .runtime-options > .runtime-wide {grid-column:1/-1}
+#cards .runtime-wide > dd {grid-column:2/-1}
+#cards .option-start dd.opt-val {justify-content:flex-start}
+#cards .runtime-options .report-select select {padding-right:2rem;min-width:0;max-width:100%}
+#cards [data-group="3"] dd.runtime-voice-row {display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+@media (max-width:37.5rem) {#cards .runtime-options {grid-template-columns:minmax(0,1fr) minmax(0,var(--option-number-width))} #cards .sentinel-card .runtime-options > div {grid-column:1/-1} #cards .sentinel-card .runtime-options > .runtime-wide {grid-template-columns:minmax(0,1fr)} #cards .runtime-wide > dd {grid-column:1}}
+#cards [data-group="3"] input[type="text"] {width:100%;max-width:none;min-width:0;box-sizing:border-box}
+#cards [data-group="3"] .runtime-voice {flex:1;max-width:100%;min-width:0}
+.option-action {flex:none;white-space:nowrap}
+#cards [data-group="3"] .runtime-voice select {width:100%;max-width:100%}
+#cards [data-group="3"] .opt-result {white-space:normal}
+#cards [data-group="5"] .io-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1.2rem}
+#cards [data-group="5"] .io-buttons > button {min-width:0;width:100%;white-space:normal}
+#cards [data-group="4"] .group-result {white-space:nowrap}
+#cards .paths-options input[type="text"] {width:100%;max-width:none;min-width:0}
+#cards .paths-options {grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
+#cards .paths-options dd.opt-val > input[type="text"] {flex:1}
+#cards .paths-options dt[aria-disabled="true"] {opacity:var(--disabled-control-opacity)}
+#cards .paths-options .paths-date {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7rem);gap:.5rem}
+#cards .paths-date .report-select {max-width:7rem}
+#cards .paths-date select {width:100%}
+</style>
+</head>
+<body>
+<div class="options-content">
+<main class="sentinel-report">
+<h1>KeyBind Options<span class="title-state" id="server-state"></span></h1>
+<button type="button" id="refresh">Refresh</button>
+<div id="cards" data-group-widths="__OPTIONS_GROUP_WIDTHS__" data-group-base-widths="__OPTIONS_GROUP_BASE_WIDTHS__">
+<section class="sentinel-card" data-group="1" aria-label="General">
+<header><h2 draggable="true" title="Drag to reorder.">General</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="general-options">
+<div><dt>CAPSLOCK info</dt><dd class="opt-val"><input type="checkbox" data-key="capslock_info" data-kind="check" aria-label="CAPSLOCK info"></dd></div>
+<div><dt>Case-sensitive titles</dt><dd class="opt-val"><input type="checkbox" data-key="case_sensitive" data-kind="check" aria-label="Case-sensitive titles"></dd></div>
+<div><dt>Copy window info</dt><dd class="opt-val"><input type="checkbox" data-key="copy_window_info" data-kind="check" aria-label="Copy window info"></dd></div>
+<div><dt>HotKey display fixed</dt><dd class="opt-val"><input type="checkbox" data-key="persistent_hotkey_window" data-kind="check" aria-label="HotKey display fixed"></dd></div>
+<div><dt>Copy colours</dt><dd class="opt-val"><input type="checkbox" data-key="color_to_clipboard" data-kind="check" aria-label="Copy colours"></dd></div>
+<div><dt>Fixed trigger delay</dt><dd class="opt-val"><input type="checkbox" data-key="fixed_trigger_delay" data-kind="check" aria-label="Fixed trigger delay"></dd></div>
+<div><dt>Associate .kc files</dt><dd class="opt-val"><input type="checkbox" data-key="associate_kc_files" data-kind="check" aria-label="Associate .kc files"></dd></div>
+<div><dt>Start with Windows</dt><dd class="opt-val"><input type="checkbox" data-key="start_with_windows" data-kind="check" aria-label="Start with Windows"></dd></div>
+<div><dt>Show Runtime</dt><dd class="opt-val"><input type="checkbox" data-key="show_runtime" data-kind="check" aria-label="Show Runtime"></dd></div>
+<div><dt>Monitor app usage</dt><dd class="opt-val"><input type="checkbox" data-key="usage_monitor" data-kind="check" aria-label="Monitor app usage"></dd></div>
+<div><dt>Task History</dt><dd class="opt-val"><input type="checkbox" data-key="task_history" data-kind="check" aria-label="Task History"></dd></div>
+<div><dt>CountDown persists</dt><dd class="opt-val"><input type="checkbox" data-key="keep_countdown" data-kind="check" aria-label="CountDown persists"></dd></div>
+<div><dt>Notify on *Control()</dt><dd class="opt-val"><input type="checkbox" data-key="commands_notify" data-kind="check" aria-label="Notify on *Control()"></dd></div>
+<div><dt>Hover sensitivity</dt><dd class="opt-val"><input type="number" data-key="hover_sensitivity" data-kind="number" min="1" max="10"></dd></div>
+<div><dt>Timer corners</dt><dd class="opt-val"><input type="number" data-key="countdown_corner_radius" data-kind="number" min="0" max="50"></dd></div>
+<div><dt>ClipBoard slots</dt><dd class="opt-val"><input type="number" data-key="max_clipboard_slots" data-kind="number" min="1" max="1000"></dd></div>
+<div><dt>Line Feeds</dt><dd class="opt-val"><span class="report-select"><select data-key="line_feed" data-kind="combo"><option>LF</option><option>CRLF</option><option>CR</option></select></span></dd></div>
+<div><dt>Coords</dt><dd class="opt-val"><span class="report-select"><select data-key="position_saving_method" data-kind="combo"><option>absolute</option><option>desktop</option><option>workarea</option></select></span></dd></div>
+<div class="option-font"><dt>Dialog Font</dt><dd class="opt-val font-val"><span class="report-select font-name"><select data-key="dialog_font" data-kind="font" data-field="0" aria-label="Dialog font name" class="font-name" title="Choose an installed font. Size, Bold and Italic are set below."><option value="" disabled selected>Loading fonts...</option></select></span><span class="font-dims"><input type="number" data-key="dialog_font" data-kind="font" data-field="1" aria-label="Dialog font size in points" title="Size in points, 6 to 72." min="6" max="72" step="0.5"><label><input type="checkbox" data-key="dialog_font" data-kind="font" data-field="2" aria-label="Dialog font bold" title="Use bold text.">Bold</label><label><input type="checkbox" data-key="dialog_font" data-kind="font" data-field="3" aria-label="Dialog font italic" title="Use italic text.">Italic</label></span></dd></div>
+<div class="option-font"><dt>Input font</dt><dd class="opt-val font-val"><span class="report-select font-name"><select data-key="inputbox_font" data-kind="font" data-field="0" aria-label="Input font name" class="font-name" title="Choose an installed font. Size, Bold and Italic are set below."><option value="" disabled selected>Loading fonts...</option></select></span><span class="font-dims"><input type="number" data-key="inputbox_font" data-kind="font" data-field="1" aria-label="Input font size in points" title="Size in points, 6 to 72." min="6" max="72" step="0.5"><label><input type="checkbox" data-key="inputbox_font" data-kind="font" data-field="2" aria-label="Input font bold" title="Use bold text.">Bold</label><label><input type="checkbox" data-key="inputbox_font" data-kind="font" data-field="3" aria-label="Input font italic" title="Use italic text.">Italic</label></span></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="2" aria-label="Mouse &amp; Timing">
+<header><h2 draggable="true" title="Drag to reorder.">Mouse &amp; Timing</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl>
+<div><dt>Coordinates</dt><dd class="opt-val"><span class="report-select"><select data-key="mouse_pos_scheme" data-kind="combo" aria-label="Mouse coordinates"><option value="absolute">absolute</option><option value="relative">relative</option><option value="window">window</option></select></span></dd></div>
+<div><dt>Delay (ms)</dt><dd class="opt-val"><input type="number" data-key="mouse_delay" data-kind="number" min="0" max="1000" step="1" aria-label="Mouse delay in milliseconds"></dd></div>
+<div><dt>Key down (ms)</dt><dd class="opt-val"><input type="number" data-key="sendkeydown_delay" data-kind="number" min="0" max="1000" step="1" aria-label="Key down duration in milliseconds"></dd></div>
+<div><dt>Key delay (ms)</dt><dd class="opt-val"><input type="number" data-key="sendkey_delay" data-kind="number" min="0" max="1000" step="1" aria-label="Key delay in milliseconds"></dd></div>
+<div><dt>Block time (sec)</dt><dd class="opt-val"><input type="number" data-key="block_time" data-kind="number" min="0" max="60000" step="1" aria-label="Block time in seconds"></dd></div>
+<div><dt>Low-level hooks</dt><dd class="opt-val"><input type="checkbox" data-key="low_level_hooks" data-kind="check" aria-label="Low-level hooks"></dd></div>
+<div><dt>Use Raw Input</dt><dd class="opt-val"><input type="checkbox" data-key="use_raw_hooks" data-kind="check" aria-label="Use Raw Input"></dd></div>
+<div><dt>Notify on hooks</dt><dd class="opt-val"><input type="checkbox" data-key="notify_on_hooks" data-kind="check" aria-label="Notify on hooks"></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="3" aria-label="Runtime &amp; Speech">
+<header><h2 draggable="true" title="Drag to reorder.">Runtime &amp; Speech</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="runtime-options">
+<div class="option-start"><dt>Abort HotKey</dt><dd class="opt-val"><button type="button" class="recorder-hotkey" data-key="abort_hotkey" data-kind="hotkey" aria-label="Abort HotKey">Pick</button></dd></div>
+<div><dt>Debug level</dt><dd class="opt-val"><span class="report-select"><select data-key="debug_level" data-kind="combo"><option>off</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></span></dd></div>
+<div class="option-start"><dt>History (MiB)</dt><dd class="opt-val"><input type="number" min="0.1" step="any" data-key="max_history_file" data-kind="number" aria-label="History size in MiB"></dd></div>
+<div><dt>Log (MiB)</dt><dd class="opt-val"><input type="number" min="0" step="any" data-key="max_log_size" data-kind="number" aria-label="Log size in MiB"></dd></div>
+<div class="runtime-wide"><dt>Voice</dt><dd class="opt-val runtime-voice-row"><span class="report-select runtime-voice"><select data-key="speech_default_voice" data-kind="combo" data-voices aria-label="Speech voice"><option value="">Loading voices...</option></select></span><button type="button" id="voice-edit" class="option-action" data-option="voice_test_string" data-title="Edit Voice Test Text" aria-label="Edit voice test text" aria-haspopup="dialog">Edit</button><button type="button" id="voice-test" class="option-action" aria-label="Test voice" title="Test voice">&#9654;</button></dd></div>
+<div class="option-start"><dt>Volume</dt><dd class="opt-val"><input type="number" min="0" max="100" step="1" data-key="speech_default_volume" data-kind="number" aria-label="Speech volume"></dd></div>
+<div class="runtime-rate"><dt>Rate</dt><dd class="opt-val"><input type="number" min="-10" max="10" step="1" data-key="speech_default_rate" data-kind="number" aria-label="Speech rate"></dd></div>
+<div class="runtime-wide"><dt>Idle Ignores</dt><dd class="opt-val"><input type="text" data-key="idle_ignore" data-kind="text" aria-label="Idle ignore programs"><button type="button" id="idle-pick" class="option-action">Pick</button><input type="file" id="idle-file" accept=".exe" hidden></dd></div>
+<div class="runtime-wide"><dt>Startup Task</dt><dd class="opt-val"><input type="text" class="server-task-input" data-key="startup_task" data-kind="task" aria-label="Startup Task" readonly><button type="button" class="option-action runtime-task-edit" data-option="startup_task" data-title="Edit Startup Task" aria-label="Edit Startup Task" aria-haspopup="dialog">Edit</button></dd></div>
+<div class="runtime-wide"><dt>Shutdown Task</dt><dd class="opt-val"><input type="text" class="server-task-input" data-key="shutdown_task" data-kind="task" aria-label="Shutdown Task" readonly><button type="button" class="option-action runtime-task-edit" data-option="shutdown_task" data-title="Edit Shutdown Task" aria-label="Edit Shutdown Task" aria-haspopup="dialog">Edit</button></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="4" aria-label="Paths &amp; Dates">
+<header><h2 draggable="true" title="Drag to reorder.">Paths &amp; Dates</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="paths-options">
+<div><dt>Editor</dt><dd class="opt-val"><input type="text" data-key="editor" data-kind="text" aria-label="Editor"><button type="button" class="option-action path-pick" data-path-key="editor">Pick</button></dd></div>
+<div><dt>Scripts</dt><dd class="opt-val"><input type="text" data-key="scripts_dir" data-kind="text" aria-label="Scripts"><button type="button" class="option-action path-pick" data-path-key="scripts_dir">Pick</button></dd></div>
+<div><dt>Date format</dt><dd class="opt-val paths-date"><input type="text" data-key="date_format" data-kind="text" aria-label="Date format"><span class="report-select"><select id="date-presets" aria-label="Date and time presets" title="Replace the format with a preset." disabled><option value="">Presets</option></select></span></dd></div>
+<div><dt>Info file</dt><dd class="opt-val"><input type="text" data-key="info_file" data-kind="text" aria-label="Info file"><button type="button" class="option-action path-pick" data-path-key="info_file">Pick</button></dd></div>
+<div><dt>Debug log</dt><dd class="opt-val"><input type="text" data-key="debug_log" data-kind="text" aria-label="Debug log"><button type="button" class="option-action path-pick" data-path-key="debug_log">Pick</button></dd></div>
+<div><dt>Server log</dt><dd class="opt-val"><input type="text" data-key="server_log" data-kind="text" aria-label="Server log"><button type="button" class="option-action path-pick" data-path-key="server_log">Pick</button></dd></div>
+<div><dt>Log viewer</dt><dd class="opt-val"><input type="text" data-key="log_viewer" data-kind="text" aria-label="Log viewer"><button type="button" class="option-action path-pick" data-path-key="log_viewer">Pick</button></dd></div>
+<div><dt>Colour report</dt><dd class="opt-val"><input type="text" data-key="color_report_file" data-kind="text" aria-label="Colour report"><button type="button" class="option-action path-pick" data-path-key="color_report_file">Pick</button></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="5" aria-label="Import &amp; Export">
+<header><h2 draggable="true" title="Drag to reorder.">Import &amp; Export</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<div class="io-buttons">
+<button type="button" class="option-action io-action" data-io="ImportTrayAnything" title="Import everything from an ini file: HotKeys, triggers, schedules and Sentinels.">Import Anything</button><button type="button" class="option-action io-action" data-io="ExportTrayEverything" title="Export everything: HotKeys, triggers, schedules, Sentinels, plus a dated data backup.">Export Everything</button>
+<button type="button" class="option-action io-action" data-io="OptionsImportHotKeys" title="Import HotKeys from an ini file.">Import HotKeys</button><button type="button" class="option-action io-action" data-io="ExportTrayHotKeys" title="Export HotKeys to an ini file. You choose which ones first.">Export HotKeys</button>
+<button type="button" class="option-action io-action" data-io="OptionsImportTriggers" title="Import triggers from an ini file.">Import Triggers</button><button type="button" class="option-action io-action" data-io="ExportTrayTriggers" title="Export triggers to an ini file. You choose which type first.">Export Triggers</button>
+<button type="button" class="option-action io-action" data-io="OptionsImportSchedules" title="Import schedules from an ini file.">Import Schedules</button><button type="button" class="option-action io-action" data-io="ExportAllSchedules" title="Export all schedules to an ini file.">Export Schedules</button>
+<button type="button" class="option-action io-action" data-io="OptionsImportSentinels" title="Import Sentinels from an ini file.">Import Sentinels</button><button type="button" class="option-action io-action" data-io="ExportSentinels" title="Export your Sentinels to an ini file.">Export Sentinels</button>
+<button type="button" class="option-action io-action" data-io="ImportTrayScripts" title="Import .kc script files into your scripts folder.">Import Scripts</button><button type="button" class="option-action io-action" data-io="ExportTrayScripts" title="Export .kc script files out of your scripts folder.">Export Scripts</button>
+</div>
+</section>
+<section class="sentinel-card" data-group="6" aria-label="Recorder">
+<header><h2 draggable="true" title="Drag to reorder.">Recorder</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="general-options">
+<div><dt>HotKey</dt><dd class="opt-val"><button type="button" class="recorder-hotkey" data-key="record_hotkey" data-kind="hotkey" aria-label="HotKey">Pick</button></dd></div>
+<div><dt>Coords</dt><dd class="opt-val"><span class="report-select"><select data-key="record_coords" data-kind="combo" aria-label="Recorder mouse coordinates"><option value="absolute">absolute</option><option value="window">window</option></select></span></dd></div>
+<div><dt>Settle (ms)</dt><dd class="opt-val"><input type="number" data-key="record_settle_ms" data-kind="number" min="0" max="10000" step="1" aria-label="Settle in milliseconds"></dd></div>
+<div><dt>Jitter (px)</dt><dd class="opt-val"><input type="number" data-key="record_jitter_px" data-kind="number" min="0" max="500" step="1" aria-label="Jitter in pixels"></dd></div>
+<div><dt>Min pause (ms)</dt><dd class="opt-val"><input type="number" data-key="record_min_pause_ms" data-kind="number" min="0" max="120000" step="1" aria-label="Minimum pause in milliseconds"></dd></div>
+<div><dt>Drag (px)</dt><dd class="opt-val"><input type="number" data-key="record_drag_px" data-kind="number" min="0" max="500" step="1" aria-label="Drag in pixels"></dd></div>
+<div><dt>Click time (ms)</dt><dd class="opt-val"><input type="number" data-key="record_click_ms" data-kind="number" min="0" max="10000" step="1" aria-label="Click time in milliseconds"></dd></div>
+<div><dt>Max events</dt><dd class="opt-val"><input type="number" data-key="record_max_events" data-kind="number" min="100" max="100000" step="1" aria-label="Maximum events"></dd></div>
+<div><dt>Stop lag (ms)</dt><dd class="opt-val"><input type="number" data-key="record_stoplag_ms" data-kind="number" min="0" max="10000" step="1" aria-label="Stop lag in milliseconds"></dd></div>
+<div><dt>Hotkeys</dt><dd class="opt-val"><span class="report-select"><select data-key="record_hotkeys" data-kind="combo" aria-label="HotKeys fired mid-recording"><option value="embed">embed</option><option value="raw">raw</option></select></span></dd></div>
+<div id="record-skip-row"><dt>Skip passwords</dt><dd class="opt-val"><input type="checkbox" data-key="record_skip_passwords" data-kind="check" aria-label="Skip passwords"></dd></div>
+<div><dt>Edit after recording</dt><dd class="opt-val"><input type="checkbox" data-key="recorder_edit" data-kind="check" aria-label="Edit after recording"></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="7" aria-label="Colors">
+<header><h2 draggable="true" title="Drag to reorder.">Colors</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="colors-options">
+<div><dt>Disabled<br>activators</dt><dd class="opt-val"><input type="color" data-key="disabled_color" data-kind="color" value="#000000" aria-label="Disabled colour"></dd></div>
+<div><dt>CountDown<br>timer text</dt><dd class="opt-val"><input type="color" data-key="countdown_text_color" data-kind="color" value="#000000" aria-label="CountDown text colour"></dd></div>
+<div><dt>'mini' timer<br>background</dt><dd class="opt-val"><input type="color" data-key="countdown_background_color" data-kind="color" value="#000000" aria-label="CountDown background colour"></dd></div>
+<div><dt>'mini' timer<br>transparency</dt><dd class="opt-val"><input type="number" data-key="countdown_transparency" data-kind="number" min="0" max="95" step="1" aria-label="Mini CountDown transparency in percent"></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="8" aria-label="Web">
+<header><h2 draggable="true" title="Drag to reorder.">Web</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl>
+<div><dt>WebSearchSelected()</dt><dd class="opt-val"><input type="text" data-key="web_search_url" data-kind="text" aria-label="Web search URL"></dd></div>
+<div><dt>DefineSelected()</dt><dd class="opt-val"><input type="text" data-key="speak_task_define_url" data-kind="text" aria-label="Define URL"><button type="button" class="option-action" id="define-fetch">Fetch</button></dd></div>
+<div><dt>Define start</dt><dd class="opt-val web-markers"><span class="opt-control"><input type="text" data-key="speak_task_define_start" data-kind="text" aria-label="Definition start marker"></span><label for="define-end">End</label><span class="opt-control"><input id="define-end" type="text" data-key="speak_task_define_end" data-kind="text" aria-label="Definition end marker"></span></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="9" aria-label="Mail settings">
+<header><h2 draggable="true" title="Drag to reorder.">Mail settings</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl>
+<div><dt>Server</dt><dd class="opt-val"><input type="text" data-key="smtp_server" data-kind="secret" autocomplete="off"></dd></div>
+<div class="option-start"><dt>Port</dt><dd class="opt-val mail-connection"><span class="opt-control mail-port"><input type="number" data-key="mail_port" data-kind="number" min="1" max="65535" aria-label="Mail port"></span><span class="opt-control mail-ssl"><label><input type="checkbox" data-key="mail_ssl" data-kind="check" aria-label="Use SSL">Use SSL</label></span></dd></div>
+<div><dt>User</dt><dd class="opt-val"><input type="text" data-key="mail_user" data-kind="secret" autocomplete="off"></dd></div>
+<div><dt>Password</dt><dd class="opt-val"><input type="password" data-key="mail_pass" data-kind="secret" autocomplete="off" disabled placeholder="Enable server security to change password"></dd></div>
+<div><dt>From name</dt><dd class="opt-val"><input type="text" data-key="from_name" data-kind="secret" autocomplete="off"></dd></div>
+<div><dt>From address</dt><dd class="opt-val"><input type="text" data-key="from_address" data-kind="secret" autocomplete="off"></dd></div>
+<div><dt>To address</dt><dd class="opt-val"><input type="text" data-key="to_address" data-kind="secret" autocomplete="off"></dd></div>
+<div><dt>Priority</dt><dd class="opt-val mail-priority"><span class="report-select"><select data-key="mail_priority" data-kind="combo"><option>Highest</option><option>High</option><option>Normal</option><option>Low</option><option>Lowest</option></select></span><button type="button" id="mail-test" title="Send a test mail with the saved settings. The result appears at the top right of this group.">Test</button></dd></div>
+</dl>
+</section>
+<section class="sentinel-card" data-group="10" aria-label="Sounds &amp; Alerts">
+<header><h2 draggable="true" title="Drag to reorder.">Sounds &amp; Alerts</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<div class="sounds-master"><label><input type="checkbox" data-key="keybind_sounds" data-kind="check">KeyBind sounds</label><label>Volume<input type="number" data-key="keybind_volume" data-kind="number" min="0" max="100" step="1" aria-label="KeyBind volume"></label></div>
+<h3>CountDown</h3>
+<dl id="notification-beeps" data-notification-beeps></dl>
+<dl><div><dt>Complete</dt><dd class="opt-val"><input type="text" readonly data-key="countdown_complete" data-kind="task" aria-label="CountDown completion Task"><button type="button" class="option-action runtime-task-edit" data-option="countdown_complete" data-title="Edit CountDown completion Task">Task</button></dd></div></dl>
+<h3>ListView</h3>
+<dl><div><dt>Notifications</dt><dd class="opt-val"><input type="checkbox" data-key="listview_notify" data-kind="check" aria-label="ListView notifications"></dd></div>
+<div><dt>Alert type</dt><dd class="opt-val"><span class="report-select"><select data-key="listview_notify_type" data-kind="combo" aria-label="ListView alert type"><option disabled selected>Loading alert types...</option></select></span></dd></div></dl>
+<div class="sound-timing"><label><span class="option-row-caption">On</span><span class="option-row-control"><input type="number" data-key="listview_notify_ontime" data-kind="number" min="1" max="2147483647" step="1" aria-label="ListView alert on time in milliseconds"></span></label><label><span class="option-row-caption">Off</span><span class="option-row-control"><input type="number" data-key="listview_notify_offtime" data-kind="number" min="0" max="2147483647" step="1" aria-label="ListView alert off time in milliseconds"></span></label><label><span class="option-row-caption">Repeat</span><span class="option-row-control"><input type="number" data-key="listview_notify_repeat" data-kind="number" min="1" max="2147483647" step="1" aria-label="ListView alert repeat count"></span></label></div>
+</section>
+<section class="sentinel-card" data-group="12" aria-label="HIIT">
+<header><h2 draggable="true" title="Drag to reorder.">HIIT</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<div class="hiit-options"><label><span>Total time</span><input type="number" data-key="hiit_default_total_time" data-kind="number" min="1" max="40" step="1" aria-label="HIIT Total time in minutes"></label><label><span>Work period</span><input type="number" data-key="hiit_default_work_time" data-kind="number" min="1" max="120" step="1" aria-label="HIIT Work in seconds"></label></div>
+<div class="hiit-options"><label><span>Get ready</span><input type="number" data-key="hiit_default_get_ready_time" data-kind="number" min="0" max="30" step="1" aria-label="HIIT Get ready in seconds"></label><label><span>Rest Period</span><input type="number" data-key="hiit_default_rest_time" data-kind="number" min="1" max="60" step="1" aria-label="HIIT Rest in seconds"></label></div>
+<dl data-notification-beeps></dl>
+<dl><div><dt>Complete</dt><dd class="opt-val"><input type="text" readonly data-key="hiit_default_task" data-kind="task" aria-label="HIIT completion Task"><button type="button" class="option-action runtime-task-edit" data-option="hiit_default_task" data-title="Edit HIIT completion Task">Task</button></dd></div></dl>
+<div class="hiit-options hiit-pips"><label><span>Final 5s pips</span><input type="checkbox" data-key="hiit_default_finish_pips" data-kind="check" aria-label="HIIT Final 5s pips"></label><label><span>Work pips</span><input type="checkbox" data-key="hiit_default_pips" data-kind="check" aria-label="HIIT Work pips"></label></div>
+</section>
+<section class="sentinel-card" data-group="11" aria-label="Server">
+<header><h2 draggable="true" title="Drag to reorder.">Server</h2><output class="opt-result group-result" aria-live="polite"></output></header>
+<dl class="server-options">
+<div><dt>Enabled</dt><dd class="opt-val"><input type="checkbox" data-key="server_enabled" data-kind="check" aria-label="Enabled"></dd></div>
+<div><dt>Always on</dt><dd class="opt-val"><input type="checkbox" data-key="server_always_on" data-kind="check" aria-label="Always on"></dd></div>
+<div class="server-keep-alive-option"><dt>Keep-alive</dt><dd class="opt-val"><span class="report-select option-fill"><select data-key="server_keep_alive" data-kind="combo" aria-label="Keep-alive"><option>1m</option><option>2m</option><option>5m</option><option>10m</option><option>15m</option><option>30m</option><option>60m</option><option>on</option></select></span></dd></div>
+<div><dt>Port</dt><dd class="opt-val"><input type="number" class="option-fill" data-key="server_port" data-kind="number" min="1" max="65535" step="1" aria-label="Server port"></dd></div>
+<div><dt>Debug level</dt><dd class="opt-val"><span class="report-select"><select data-key="server_debug_level" data-kind="combo" aria-label="Server debug level"><option>off</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></span></dd></div>
+<div class="option-apps"><dt><button type="button" class="option-action" id="app-access" title="View authorized apps and revoke app access. Saved tokens persist across launches; session tokens last until KeyBind exits.">App access</button></dt><dd class="opt-val"></dd></div>
+</dl>
+<dl class="server-security-options">
+<div><dt>Security token</dt><dd class="opt-val"><input type="checkbox" data-key="server_uses_tokens" data-kind="check" aria-label="Security token"></dd></div>
+<div><dt>Origin checking</dt><dd class="opt-val"><input type="checkbox" data-key="server_secure" data-kind="check" aria-label="Origin checking"></dd></div>
+</dl>
+<div class="report-hotkey-backdrop upper" id="apps-overlay" hidden><div class="report-hotkey-dialog content-width" role="dialog" aria-modal="true" aria-labelledby="apps-overlay-title"><h2 id="apps-overlay-title">Authorised apps</h2><div class="app-list" id="app-list" role="group" aria-label="Authorised apps"></div></div></div>
+</section>
+</div>
+<div class="report-hotkey-backdrop upper" id="beep-editor" hidden><div class="report-hotkey-dialog" role="dialog" aria-modal="true" aria-labelledby="beep-title">
+<h2 id="beep-title">Beep Editor</h2>
+<div class="beep-command"><input type="text" id="beep-parameters" aria-label="Beep parameters" autocomplete="off" spellcheck="false"><button type="button" id="beep-test" aria-label="Test Beep" title="Test this Beep at the configured KeyBind volume.">&#9654;</button></div>
+<output id="beep-status" aria-live="polite"></output>
+<div class="beep-fields"></div>
+<div class="report-hotkey-buttons"><button type="button" id="beep-cancel">Cancel</button><button type="button" id="beep-save">Save</button></div>
+</div></div>
+<div class="report-hotkey-backdrop upper" id="speech-editor" hidden><div class="report-hotkey-dialog" role="dialog" aria-modal="true" aria-labelledby="speech-title">
+<header class="speech-header"><h2 id="speech-title">Speech Editor</h2><output id="speech-status" class="group-result" aria-live="polite"></output></header>
+<div class="speech-raw"><input id="speech-parameters" type="text" aria-label="Speak parameters only" spellcheck="false"><button id="speech-test" type="button" aria-label="Test Speech" title="Test this Speech.">&#9654;</button></div>
+<label>Spoken text (speech tags allowed)<textarea id="speech-text" spellcheck="false"></textarea></label>
+<div class="speech-fields">
+<label>Volume (%)<input id="speech-volume" type="text" inputmode="numeric" min="1" max="100" step="1" placeholder="Default"></label>
+<label>Rate<input id="speech-rate" type="text" inputmode="numeric" min="-10" max="10" step="1" placeholder="Default"></label>
+<label>Voice<input id="speech-voice" type="text" list="speech-voices" placeholder="Default"><datalist id="speech-voices"></datalist></label>
+</div>
+<div class="report-hotkey-buttons"><button id="speech-cancel" type="button">Cancel</button><button id="speech-save" type="button">Save</button></div>
+</div></div>
+</main>
+</div>
+<footer class="options-footer">__SERVER_KEEP_ALIVE__<p class="meta">KeyBind Options. Open with <code data-task title="Click to select this command.__OPTIONS_HOTKEY_TIP__">Options()</code>.</p></footer>
+<dialog id="define-sample-dialog" class="report-hotkey-dialog define-sample-dialog" aria-labelledby="define-title" aria-describedby="define-help">
+<h2 id="define-title">Define sample</h2>
+<p id="define-help">Select the text you would *expect* to get back from a definition of 'Time', and let KeyBind work out the rest.</p>
+<pre id="define-source" tabindex="0" aria-label="Highlighted sample body source"></pre>
+<div class="report-hotkey-buttons"><button type="button" id="define-cancel">Cancel</button><button type="button" id="define-use" disabled>Use selection</button></div>
+</dialog>
+<template id="report-hotkey-activators"><select>__HOTKEY_ACTIVATORS__</select></template>
+<script src="KeyBind.js"></script>
+</body>
+</html>
