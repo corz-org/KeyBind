@@ -1194,7 +1194,19 @@ const KeyBindServer = (() => {
 	// Returns no value; never submits Tasks or periodically fetches reports.
 	function connectEvents() {
 		if (!livePage || (liveEvents && liveEvents.readyState !== EventSource.CLOSED)) return;
-		if (!base) {unavailable();return;}
+		if (!base) {
+			// Static demo pages have no server; drive the page through the
+			// bundled demo responder instead, like send() does. The event
+			// goes out on a timer so the options page has finished loading
+			// and its update listener is registered. Otherwise every
+			// control stays disabled forever on the demo pages.
+			if (window.KeyBindDemo && window.KeyBindDemo.request) {
+				refresh().then(data => setTimeout(() => document.dispatchEvent(
+					new CustomEvent('keybind-server-update', {detail: {...data, reset: true}}))), 0).catch(() => {});
+				return;
+			}
+			unavailable();return;
+		}
 		const events = new EventSource(new URL('events', base));
 		liveEvents = events;
 		const receive = event => {

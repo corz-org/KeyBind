@@ -1,5 +1,5 @@
-global const $VERSION = "1.23.117"
-#AutoIt3Wrapper_Res_Fileversion=1.23.117
+global const $VERSION = "1.23.118"
+#AutoIt3Wrapper_Res_Fileversion=1.23.118
 global const $build_name = "Measles Cured!"
 
 #cs
