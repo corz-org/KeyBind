@@ -10,7 +10,7 @@ const APP_USAGE_PACKAGE_EXCEPTIONS = [];
 // shows busy/unavailable controls and retries reads without repeating Tasks.
 const KeyBindServer = (() => {
 	const control = document.querySelector('#server-keep-alive');
-	if (!control && !document.querySelector('.general-options')) return null;
+	if (!control && !document.querySelector('.general-options') && !(window.KeyBindDemo && window.KeyBindDemo.request)) return null;
 	const status = document.querySelector('#server-status');
 	const command = document.querySelector('footer [data-task]').textContent;
 	const taskForms = [...document.querySelectorAll('.server-task')];
