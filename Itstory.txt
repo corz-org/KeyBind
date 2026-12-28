@@ -22,7 +22,6 @@
       * Fixes
       ~ Changes
       + New stuff
-	    D For Developers/Tinkerers
 
 
     There are *LOADS* of additions that haven't been documented, but as they
@@ -30,6 +29,17 @@
     been updated / altered since the entry was written here. So..
 
     Please check out the current documentation for a full list of features.
+
+
+
+  1.23.121
+    
+  * Fixed long path handling of directories starting with a dot.
+  
+  * Fixed a bug where apps with mapped titles (e.g. Explorer) would fail to save
+    their task when editied from inside the Current HotKeys window.
+  
+  * Fixed an issue with invalid refreshing in server pages script.
 
 
 

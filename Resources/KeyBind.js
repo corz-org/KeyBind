@@ -1,4 +1,4 @@
-// KeyBindServer version 0.1.166
+// KeyBindServer version 0.1.167
 // App Usage preferences. Package families use Name_publisherId, for example
 // OpenAI.Codex_2p2nqsd0c76g0. Excluded families retain separate full-path rows.
 // Matching ignores case. These preferences affect reports, not saved data.
@@ -733,7 +733,8 @@ const KeyBindServer = (() => {
 		try {
 			const result = await runAction('task', button.dataset.command);
 			if (!result || result.state !== 'returned') throw new Error((result && result.message) || 'KeyBind did not run the wizard. Refresh the report and try again.');
-			document.querySelector('#refresh').click();
+			const refreshControl = document.querySelector('#refresh');
+			if (refreshControl) refreshControl.click();
 		} catch (error) {
 			if (status && !stopped && !disconnected) status.textContent = ` ${error.message}`;
 		} finally {
@@ -1673,7 +1674,8 @@ function setInputs() {
 	const defineFetch = document.querySelector('#define-fetch');
 	if (defineFetch) defineFetch.disabled = disabled;
 	for (const remove of document.querySelectorAll('.app-remove')) remove.disabled = disabled;
-	document.querySelector('#refresh').disabled = taskRunning || KeyBindServer.busy();
+	const refreshControl = document.querySelector('#refresh');
+	if (refreshControl) refreshControl.disabled = taskRunning || KeyBindServer.busy();
 	for (const button of document.querySelectorAll('.option-action')) button.disabled = disabled;
 	for (const [pathKey, levelKey] of logLevelKeys) {
 		const path = controls.find(input => input.dataset.key === pathKey);
@@ -3198,7 +3200,8 @@ appsOpenButton.addEventListener('click', () => {
 });
 appsOverlay.addEventListener('mousedown', event => { if (event.target === appsOverlay) closeAppsOverlay(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !appsOverlay.hidden) closeAppsOverlay(); });
-document.querySelector('#refresh').addEventListener('click', () => location.reload());
+const refreshControl = document.querySelector('#refresh');
+if (refreshControl) refreshControl.addEventListener('click', () => location.reload());
 const footerCommand = document.querySelector('footer [data-task]');
 if (footerCommand) {
 	footerCommand.tabIndex = 0;
@@ -3341,7 +3344,8 @@ if (restored) {
 	restoreReportScroll();
 	document.addEventListener('keybind-server-update', restoreReportScroll, {once:true});
 }
-document.querySelector('#refresh').addEventListener('click', () => {
+const refreshControl = document.querySelector('#refresh');
+if (refreshControl) refreshControl.addEventListener('click', () => {
 	const filters = {};
 	for (const control of [search, scope, kind, state]) if (control) filters[control.id] = control.value;
 	const open = [...document.querySelectorAll('.sentinel-card')].filter(card => card.querySelector('details').open).map(cardIdentity);

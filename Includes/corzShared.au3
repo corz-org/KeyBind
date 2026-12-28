@@ -1,5 +1,5 @@
 #include-once
-global $corz_shared_version = "1.10.36"
+global $corz_shared_version = "1.10.37"
 
 ; corz.org apps essential shared functions.
 
@@ -521,7 +521,11 @@ func GUICtrlSetTipOptional($control_ID, $tip_text=default, $title=default, $icon
 	local $hToolTip = _GUIToolTip_Create(0, $style)
 
 	$options = BitOr($options, $TTF_SUBCLASS, $TTF_IDISHWND)
-	_GUIToolTip_AddTool($hToolTip, 0, $tip_text, $control_ID, default, default, default, default, $options, 0)
+	; Pass the control handle as the window too: with TTF_IDISHWND the ID is the
+	; handle, and a 0 window fails the x64 handle-mode check inside
+	; _GUIToolTip_AddTool (error 6) before TTM_ADDTOOL is sent, leaving the
+	; tooltip window empty. Same-process handle passes the check in both modes.
+	_GUIToolTip_AddTool($hToolTip, $control_ID, $tip_text, $control_ID, default, default, default, default, $options, 0)
 
 	; Time the pointer must remain stationary within a tool's bounding rectangle before the window appears.
 	_GUIToolTip_SetDelayTime($hToolTip, $TTDT_INITIAL, 400)	; (500ms)

@@ -1,5 +1,5 @@
-global const $VERSION = "1.23.119"
-#AutoIt3Wrapper_Res_Fileversion=1.23.119
+global const $VERSION = "1.23.121"
+#AutoIt3Wrapper_Res_Fileversion=1.23.121
 global const $build_name = "Measles Cured!"
 
 #cs
@@ -2280,12 +2280,17 @@ func HandleShowHotKeysContextCommand($command, byref $commands, $list_view, byre
 	if not IsArray($binding) then $binding = GetSelectedShowHotKeyBinding($list_view)
 	if not IsArray($binding) then return true
 
+	; App bindings carry the friendly scope name for display; the save and
+	; conflict-check paths need the raw INI section name.
+	local $show_hotkeys_raw_scope = $binding[2]
+	if $show_hotkeys_raw_scope <> $GLOBALS then $show_hotkeys_raw_scope = Map($show_hotkeys_raw_scope, false)
+
 	switch $command
 		case $commands[0]
-			local $new_hotkey = AddEditHotKey("", $binding[0], false, true, true, $GUI_show_hotkeys, $binding[2])
+			local $new_hotkey = AddEditHotKey("", $binding[0], false, true, true, $GUI_show_hotkeys, $show_hotkeys_raw_scope)
 			if not $new_hotkey or $new_hotkey = $binding[0] then return true
 
-			if not WriteShowHotKeyBinding($binding[2], $binding[0], $new_hotkey, $binding[1]) then
+			if not WriteShowHotKeyBinding($show_hotkeys_raw_scope, $binding[0], $new_hotkey, $binding[1]) then
 				UserDialog($my_name, "The HotKey could not be saved.", $USER_DIALOG_OK)
 				return true
 			endif
@@ -2299,7 +2304,7 @@ func HandleShowHotKeysContextCommand($command, byref $commands, $list_view, byre
 			local $new_task = EditTaskValue($binding[1], $HOTKEY, $GUI_show_hotkeys, $binding[0])
 			if @error or $new_task == $binding[1] then return true
 
-			if not WriteShowHotKeyBinding($binding[2], $binding[0], $binding[0], $new_task) then
+			if not WriteShowHotKeyBinding($show_hotkeys_raw_scope, $binding[0], $binding[0], $new_task) then
 				UserDialog($my_name, "The Task could not be saved.", $USER_DIALOG_OK)
 				return true
 			endif
